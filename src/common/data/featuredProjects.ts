@@ -2,8 +2,37 @@ import type { FeaturedProject } from "@/common/types/content";
 
 export const mainProjectData: FeaturedProject[] = [
   {
-    id: 1,
+    id: 5,
     isFavorite: true,
+    url: "https://esppa.asuransijasindo.co.id/",
+    image: "/images/esppa.webp",
+    title: "ESPPA",
+    year: "2026",
+    company: "Jasindo",
+    techstacks:
+      "Techstacks:Javascript,TypeScript,React.js,Vite,Tailwind CSS, Material UI,TanStack Query,React Hook Form,Yup,i18next,Vitest,Docker,Git",
+    description: {
+      en: "Electronic Sales Platform for Personal & Property Insurance. A web platform for buying general insurance at retail, covering Personal Accident, Travel, Property, and Motor Vehicle Insurance.",
+      id: "Electronic Sales Platform for Personal & Property Insurance. Platform berbasis web untuk pembelian produk asuransi umum secara ritel, mencakup Asuransi Kecelakaan Diri, Perjalanan (Travel), Properti, dan Kendaraan Bermotor (KBM).",
+    },
+  },
+  {
+    id: 6,
+    isFavorite: true,
+    url: "https://klaimkbm.asuransijasindo.co.id/login",
+    image: "/images/easy-claim.webp",
+    title: "Easy Claim (Klaim KBM)",
+    year: "2026",
+    company: "Jasindo",
+    techstacks:
+      "Techstacks:JavaScript,TypeScript,React.js,Vite,Material UI,Redux Toolkit,React Hook Form,Zod,Axios,Docker,Git",
+    description: {
+      en: "A web platform for managing motor vehicle insurance claims, from claim tracking to the claim workflow and its administration.",
+      id: "Platform berbasis web untuk pengelolaan proses klaim asuransi kendaraan bermotor, mulai dari pelacakan hingga tata kelola alur dan proses administrasi klaim.",
+    },
+  },
+  {
+    id: 1,
     url: "https://fmri-ai.com/",
     image: "/images/ai-erp-tools.webp",
     title: "FMRI-AI Research Suite",
@@ -32,7 +61,6 @@ export const mainProjectData: FeaturedProject[] = [
   },
   {
     id: 3,
-    isFavorite: true,
     url: "",
     image: "/images/HIS.jpg",
     imageFocus: "center",
