@@ -107,7 +107,7 @@ There is no backend. The form opens WhatsApp (`wa.me`) or email with the message
 - `globals.css` holds tokens, base styles, and reusable utilities only. Component styles stay in Tailwind classes.
 - The desktop layout starts at `lg` (1024px). The links in the navbar need `xl` (1280px); below that they are in the menu.
 - The header is transparent over the top of a page and becomes a slim bar after scrolling. `scroll-padding-top` in `globals.css` must match the height of that bar.
-- White text on a screenshot goes through `MediaCard`, which blurs and darkens the image behind it. The dark part follows the height of the caption; `--fade` sets the length of the fade above it.
+- White text on a screenshot goes through `MediaCard`, which darkens the image behind it. The dark part follows the height of the caption; `--fade` sets the length of the fade above it.
 - `Accordion` with `initialRow` starts with that row open on desktop and closed on phones.
 - The `large-text:` variant targets phones with an enlarged browser font.
 

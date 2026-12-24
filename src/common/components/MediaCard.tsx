@@ -18,7 +18,7 @@ type Props = {
 };
 
 /**
- * Screenshot card with a white caption at the bottom. The image blurs and darkens behind the caption,
+ * Screenshot card with a white caption at the bottom. A shadow darkens the image behind the caption,
  * however many lines that takes. The focus ring is tan in both themes, to stand out on the dark part.
  */
 export const MediaCard = ({ image, className, imageFocus, loading, shortcut, children }: Props) => (
@@ -40,8 +40,6 @@ export const MediaCard = ({ image, className, imageFocus, loading, shortcut, chi
     />
     {shortcut}
     <div className="pointer-events-none relative">
-      <div className="absolute inset-x-0 bottom-0 -top-(--fade) mask-[linear-gradient(transparent,black_calc(var(--fade)*0.8))] backdrop-blur-[1.5px]" />
-      <div className="absolute inset-x-0 bottom-0 -top-(--fade) mask-[linear-gradient(transparent_calc(var(--fade)*0.73),black_calc(var(--fade)*1.1))] backdrop-blur-lg" />
       <div className="absolute inset-x-0 bottom-0 -top-(--fade) scrim" />
       <div className="relative">{children}</div>
     </div>

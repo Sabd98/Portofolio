@@ -205,15 +205,16 @@
 }
 
 /*
- * Blurs and darkens a screenshot, so white text on it stays readable. The fade takes up the first
+ * Shadow over a screenshot, so white text on it stays readable. The fade takes up the first
  * `--fade` of the element. The text starts right after it, where the background is dark enough.
  */
 @utility scrim {
   background: linear-gradient(
     rgb(30 35 38 / 0),
-    rgb(30 35 38 / 0.2) calc(var(--fade) * 0.43),
-    rgb(30 35 38 / 0.62) calc(var(--fade) * 0.79),
-    rgb(30 35 38 / 0.78) calc(var(--fade) * 1.11),
-    rgb(30 35 38 / 0.82)
+    rgb(30 35 38 / 0.08) calc(var(--fade) * 0.2),
+    rgb(30 35 38 / 0.3) calc(var(--fade) * 0.45),
+    rgb(30 35 38 / 0.72) calc(var(--fade) * 0.78),
+    rgb(30 35 38 / 0.92) calc(var(--fade) * 1.05),
+    rgb(30 35 38 / 0.98)
   );
 }
