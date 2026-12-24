@@ -33,6 +33,7 @@ export const mainProjectData: FeaturedProject[] = [
   },
   {
     id: 1,
+    isFavorite: true,
     url: "https://fmri-ai.com/",
     image: "/images/ai-erp-tools.webp",
     title: "FMRI-AI Research Suite",

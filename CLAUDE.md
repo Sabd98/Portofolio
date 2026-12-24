@@ -67,7 +67,7 @@ Rules enforced by `eslint.config.mjs`:
 Path aliases: `@/*` → `src/*`, `@locales/*` → `locales/*`.
 
 ### Routes
-- `/`: Hero, About (intro, stats, career), Services, Skills, Work (projects marked `isFavorite`), FAQ, Quote, Contact
+- `/`: Hero, About (intro, stats, career), Services, Skills, Work (carousel of the projects marked `isFavorite`, at least three), FAQ, Quote, Contact
 - `/project`: company projects with a year filter and a detail dialog
 - `/personal`: personal projects with skill filters, 9 per page
 - Both project routes have a `loading.tsx` that renders `ProjectGridSkeleton`.

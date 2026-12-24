@@ -11,5 +11,6 @@
   "description": "Description",
   "techstacks": "Tech Stack",
   "emptyTitle": "No projects for this year",
-  "emptyBody": "Pick another year or show every project."
+  "emptyBody": "Pick another year or show every project.",
+  "carousel": "Featured projects carousel"
 }

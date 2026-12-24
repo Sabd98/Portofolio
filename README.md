@@ -120,7 +120,7 @@ docker stop portofolio
 | Name, hero roles, short description, CV link | `src/common/data/profile.ts` |
 | About text and titles | `src/features/about/data/about.ts` |
 | Career history (newest first) | `src/common/data/career.ts` |
-| Company projects | `src/common/data/featuredProjects.ts`. `isFavorite` puts a project on the home page and in the footer. |
+| Company projects | `src/common/data/featuredProjects.ts`. `isFavorite` puts a project in the home carousel and in the footer. The carousel needs at least three. |
 | Personal projects | `src/common/data/personalProjects.ts` |
 | Skills | `src/common/data/skills.ts`, icon in `src/features/skills/utils/skillIcons.ts` |
 | Services | `src/features/services/data/services.ts` |

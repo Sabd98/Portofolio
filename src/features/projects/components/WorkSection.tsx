@@ -8,7 +8,7 @@ import { SectionHeader } from "@/common/components/SectionHeader";
 import { favoriteProjects } from "@/common/data/featuredProjects";
 import { useLocale } from "@/common/i18n/useLocale";
 import { Button, ButtonIcon } from "@/common/ui/button";
-import { FeaturedProjectCard } from "./FeaturedProjectCard";
+import { ProjectCarousel } from "./ProjectCarousel";
 
 /** Home preview of `/project`. */
 export const WorkSection = () => {
@@ -27,13 +27,9 @@ export const WorkSection = () => {
             </Link>
           </Button>
         </SectionHeader>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {favoriteProjects.map((project, index) => (
-            <Reveal key={project.id} delay={(index % 2) * 0.08}>
-              <FeaturedProjectCard project={project} as="h3" />
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <ProjectCarousel projects={favoriteProjects} />
+        </Reveal>
       </Container>
     </section>
   );

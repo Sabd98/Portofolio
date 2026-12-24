@@ -11,5 +11,6 @@
   "description": "Deskripsi",
   "techstacks": "Tech Stack",
   "emptyTitle": "Belum ada proyek di tahun ini",
-  "emptyBody": "Pilih tahun lain atau tampilkan semua proyek."
+  "emptyBody": "Pilih tahun lain atau tampilkan semua proyek.",
+  "carousel": "Carousel proyek unggulan"
 }

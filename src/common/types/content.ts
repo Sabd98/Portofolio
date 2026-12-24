@@ -27,7 +27,7 @@ type ProjectImage = {
 
 export type FeaturedProject = ProjectImage & {
   id: number;
-  /** Shown on the home page and in the footer. `/project` lists every project. */
+  /** Shown in the home carousel and in the footer. `/project` lists every project. */
   isFavorite?: true;
   /** Empty string when the project is private. */
   url: string;
