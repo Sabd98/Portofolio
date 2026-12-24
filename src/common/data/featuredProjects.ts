@@ -8,7 +8,7 @@ export const mainProjectData: FeaturedProject[] = [
     image: "/images/esppa.webp",
     title: "ESPPA",
     year: "2026",
-    company: "Jasindo",
+    company: "PT Asuransi Jasa Indonesia",
     techstacks:
       "Techstacks:Javascript,TypeScript,React.js,Vite,Tailwind CSS, Material UI,TanStack Query,React Hook Form,Yup,i18next,Vitest,Docker,Git",
     description: {
@@ -23,7 +23,7 @@ export const mainProjectData: FeaturedProject[] = [
     image: "/images/easy-claim.webp",
     title: "Easy Claim (Klaim KBM)",
     year: "2026",
-    company: "Jasindo",
+    company: "PT Asuransi Jasa Indonesia",
     techstacks:
       "Techstacks:JavaScript,TypeScript,React.js,Vite,Material UI,Redux Toolkit,React Hook Form,Zod,Axios,Docker,Git",
     description: {

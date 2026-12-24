@@ -6,7 +6,7 @@ import type { CareerItem } from "@/common/types/content";
  */
 export const timelineInfo: CareerItem[] = [
   {
-    company: "Jasindo",
+    company: "PT Asuransi Jasa Indonesia",
     position: "Frontend Developer",
     startDate: "2026-07",
     endDate: null,
