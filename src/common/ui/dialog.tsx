@@ -2,7 +2,7 @@
 
 import { Dialog as DialogPrimitive } from "radix-ui";
 import * as React from "react";
-import { FaTimes } from "react-icons/fa";
+import { FiX } from "react-icons/fi";
 import { cn } from "@/common/lib/utils";
 import { Button } from "./button";
 
@@ -48,7 +48,7 @@ function DialogContent({ className, children, closeLabel, ...props }: DialogCont
             aria-label={closeLabel}
             className="absolute top-5 right-5 bg-popover"
           >
-            <FaTimes aria-hidden />
+            <FiX aria-hidden className="size-4.5" />
           </Button>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>

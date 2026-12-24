@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FaExclamationCircle } from "react-icons/fa";
+import { FiAlertCircle } from "react-icons/fi";
 import { DURATION, EASE_STANDARD } from "@/common/lib/motion";
 
 type Props = { id: string; message: string | null };
@@ -18,7 +18,7 @@ export const FieldError = ({ id, message }: Props) => {
           transition={{ duration: reducedMotion ? 0 : DURATION.base, ease: EASE_STANDARD }}
         >
           <p id={id} className="flex gap-2 pt-2 text-sm text-destructive">
-            <FaExclamationCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
+            <FiAlertCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
             {message}
           </p>
         </motion.div>

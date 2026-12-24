@@ -17,22 +17,22 @@ export const FaqSection = () => {
   if (faqItems.length === 0) return null;
 
   return (
-    <section id="faq" className="py-16 md:py-24">
-      <Container className="grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-16">
-        <div className="lg:col-span-2">
+    <section id="faq" className="py-9.5 lg:pt-15 lg:pb-26">
+      <Container className="grid grid-cols-1 gap-6.5 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        <div>
           <SectionHeading
             title={t("home:faq.heading.title")}
             accent={t("home:faq.heading.accent")}
             className="lg:sticky lg:top-28"
           />
         </div>
-        <Accordion type="multiple" defaultValue={[faqItems[0].id]} className="lg:col-span-3">
+        <Accordion initialRow={faqItems[0].id}>
           {faqItems.map((item) => (
             <AccordionItem key={item.id} value={item.id}>
-              <AccordionTrigger className="text-title large-text:text-base">
+              <AccordionTrigger className="py-4 text-title large-text:text-base lg:py-5.25">
                 {pick(item.question)}
               </AccordionTrigger>
-              <AccordionContent className="max-w-prose text-muted-foreground">
+              <AccordionContent className="pr-12 text-muted-foreground">
                 {pick(item.answer)}
               </AccordionContent>
             </AccordionItem>

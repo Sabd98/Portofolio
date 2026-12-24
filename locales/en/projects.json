@@ -3,6 +3,7 @@
     "title": "Featured",
     "accent": "Projects"
   },
+  "ghost": "Featured Projects",
   "filterLabel": "Year",
   "all": "All",
   "results_one": "{{filter}}: {{count}} project",

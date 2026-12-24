@@ -32,8 +32,8 @@ The `Dockerfile` has three stages: `oven/bun:1-alpine` installs packages, `node:
 - **shadcn/ui** style components in `src/common/ui` (Radix through the `radix-ui` package, `cva`, `cn()`)
 - **Framer Motion**, **GSAP** with ScrollTrigger, and CSS for animation
 - **i18next** and **react-i18next** for English and Indonesian
-- **react-icons**, Font Awesome (`fa`) first
-- **Instrument Sans** through `next/font`, weights 400 and 600 only
+- **react-icons**: Feather (`fi`) for interface icons, Font Awesome (`fa`) first for brand and skill logos
+- **Instrument Sans** through `next/font`, weights 400 and 600 only, upright and italic
 
 MUI, Emotion, and Iconify were removed. ESLint blocks importing them.
 
@@ -53,8 +53,8 @@ src/
     components/ hooks/ utils/ data/ types/   # Only the folders a feature needs
   common/              # Used by app/ or by two or more features
     ui/                # shadcn components
-    components/        # Container, SectionHeading, SmartImage, FilterPills, EmptyState, Reveal, ...
-    data/              # Profile, career, projects, skills
+    components/        # Container, SectionHeader, PageHeader, MediaCard, SmartImage, FilterPills, ...
+    data/              # Profile, contact, career, projects, skills
     i18n/              # i18next setup, I18nProvider, useLocale
     hooks/ lib/ types/
 ```
@@ -67,10 +67,11 @@ Rules enforced by `eslint.config.mjs`:
 Path aliases: `@/*` → `src/*`, `@locales/*` → `locales/*`.
 
 ### Routes
-- `/`: Hero, Stats, About (career and quote), Services, Skills, Work, FAQ, Contact
+- `/`: Hero, About (intro, stats, career), Services, Skills, Work (projects marked `isFavorite`), FAQ, Quote, Contact
 - `/project`: company projects with a year filter and a detail dialog
 - `/personal`: personal projects with skill filters, 9 per page
 - Both project routes have a `loading.tsx` that renders `ProjectGridSkeleton`.
+- `/project`, `/personal`, and the 404 page share `PageHeader`.
 
 Route files only set metadata and compose features.
 
@@ -94,24 +95,29 @@ Route files only set metadata and compose features.
 
 ## Contact form
 
-There is no backend. The form opens WhatsApp (`wa.me`) or the visitor's email app (`mailto:`) with the message filled in, so the site cannot know whether it was sent. Do not add text that claims delivery. The phone number and email address are in `src/features/contact/data/channels.ts`. The draft is kept in `sessionStorage`.
+There is no backend. The form opens WhatsApp (`wa.me`) or email with the message filled in. Email means Gmail in a new tab on computers and the visitor's email app (`mailto:`) on phones and tablets, where Gmail links drop the message. The visitor sends it from there, so the site cannot know whether it was sent. Do not add text that claims delivery. The form stays as it is after sending, and shows a message only when the tab was blocked or the visitor is offline. The phone number, email address, and social links are in `src/common/data/contact.ts`. The draft is kept in `sessionStorage`.
 
 ## Styling
 
 - Use the shadcn tokens (`bg-background`, `bg-card`, `text-muted-foreground`, `border`, ...). No hex values in components. The exception is the logo colours in `skillIcons.ts`.
 - `brand` (tan) is a fill and pairs with `brand-foreground`. For tan text use `brand-ink`, which stays readable in both themes.
-- Text sizes: `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-title`, `text-lead`, `text-base`, `text-sm`. A new custom size must also be listed in `src/common/lib/utils.ts`, otherwise `cn()` drops it.
+- `band` fills full-width sections and panels, `rule` draws lines on them, `shade` ends the header gradients, `ghost` colours the oversized decorative text.
+- Text sizes: `text-display`, `text-h1`, `text-figure`, `text-h2`, `text-role`, `text-quote`, `text-h3`, `text-title`, `text-lead`, `text-base`, `text-compact`, `text-sm`, `text-xs`. Each one carries its own line height, and the headings their letter spacing. A new custom size must also be listed in `src/common/lib/utils.ts`, otherwise `cn()` drops it.
 - Shapes: panels `rounded-panel`, cards `rounded-card`, fields `rounded-field`, standalone buttons and links `rounded-full`.
 - `globals.css` holds tokens, base styles, and reusable utilities only. Component styles stay in Tailwind classes.
+- The desktop layout starts at `lg` (1024px). The links in the navbar need `xl` (1280px); below that they are in the menu.
+- The header is transparent over the top of a page and becomes a slim bar after scrolling. `scroll-padding-top` in `globals.css` must match the height of that bar.
+- White text on a screenshot goes through `MediaCard`, which blurs and darkens the image behind it. The dark part follows the height of the caption; `--fade` sets the length of the fade above it.
+- `Accordion` with `initialRow` starts with that row open on desktop and closed on phones.
 - The `large-text:` variant targets phones with an enlarged browser font.
 
 ## Animation
 
 | Tool | Used for |
 |---|---|
-| GSAP ScrollTrigger | Motion tied to the scroll position: hero portrait, career line, quote |
-| Framer Motion | Reveals, nav pill, scroll progress bar, filter changes, contact panel |
-| CSS / Tailwind | Hover, focus, dialog, sheet, accordion, typewriter caret |
+| GSAP ScrollTrigger | Motion tied to the scroll position: hero portrait, quote |
+| Framer Motion | Reveals, scroll progress bar, filter changes, form errors |
+| CSS / Tailwind | Hover, focus, dialog, menu, accordion, typewriter caret, moving `GhostText` |
 
 - Import GSAP from `src/common/lib/gsap.ts`, which registers the plugins.
 - Every animation needs a reduced-motion version. `MotionConfig`, `globals.css`, and `Reveal` cover most cases; GSAP code must handle it itself.

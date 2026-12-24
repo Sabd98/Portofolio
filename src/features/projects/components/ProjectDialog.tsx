@@ -37,7 +37,7 @@ export const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger ref={triggerRef} asChild>
-        <Button variant="outline">
+        <Button variant="brand" size="pill">
           {t("common:ui.viewDetails")}
           <span className="sr-only">: {title}</span>
         </Button>

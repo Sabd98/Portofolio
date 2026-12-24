@@ -2,7 +2,8 @@
 
 import { type CSSProperties, useRef } from "react";
 import { gsap, useGSAP } from "@/common/lib/gsap";
-import { quoteInfo } from "../data/about";
+import { quoteInfo } from "../data/quote";
+import { useRefreshOnPageResize } from "../hooks/useRefreshOnPageResize";
 
 const words = `“${quoteInfo.text}”`.split(" ");
 
@@ -12,8 +13,9 @@ const wordStyle = {
   color: "color-mix(in srgb, var(--foreground) var(--ink), var(--muted-foreground))",
 } as CSSProperties;
 
-export const Quote = () => {
+export const QuoteSection = () => {
   const quoteRef = useRef<HTMLQuoteElement>(null);
+  useRefreshOnPageResize();
 
   useGSAP(
     () => {
@@ -39,8 +41,8 @@ export const Quote = () => {
   );
 
   return (
-    <figure className="mx-auto mt-24 max-w-4xl text-center md:mt-32">
-      <blockquote ref={quoteRef} className="text-h2 font-normal tracking-tight text-balance italic">
+    <figure className="mx-auto max-w-4xl px-5 pt-4 pb-14 text-center lg:pb-30">
+      <blockquote ref={quoteRef} className="text-quote italic">
         <span className="sr-only">{quoteInfo.text}</span>
         <span aria-hidden>
           {words.map((word, index) => (

@@ -1,7 +1,8 @@
 {
   "hero": {
     "downloadCv": "Unduh CV",
-    "currentRole": "Posisi saat ini"
+    "currentRole": "Posisi saat ini",
+    "ghost": "Fullstack Developer"
   },
   "stats": {
     "label": "Portofolio dalam angka",

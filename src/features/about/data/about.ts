@@ -7,8 +7,3 @@ export const aboutInfo = {
     id: "Lulusan Sarjana Teknik Informatika yang bekerja sebagai developer sejak 2023. Saat ini menjadi Frontend Developer untuk Jasindo Client, mengerjakan aplikasi web asuransi enterprise. Senang membangun dan mengembangkan aplikasi web yang skalabel, merapikan dan merefaktor kode, menguji fitur, menelusuri dan memperbaiki bug, menjaga kualitas UI/UX, serta menghasilkan produk berkualitas untuk klien. Tertarik pada bidang fintech, kesehatan, ritel, enterprise, dan sistem AI.",
   } satisfies Localized,
 };
-
-export const quoteInfo = {
-  text: "Always bet on JavaScript",
-  author: "Brendan Eich",
-};

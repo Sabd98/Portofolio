@@ -1,68 +1,84 @@
 "use client";
 
-import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
-import { SmartImage, type ImageLoading } from "@/common/components/SmartImage";
-import { TechStackList } from "@/common/components/TechStackList";
+import type { IconType } from "react-icons";
+import { FaGithub } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
+import { MediaCard } from "@/common/components/MediaCard";
+import type { ImageLoading } from "@/common/components/SmartImage";
 import { useLocale } from "@/common/i18n/useLocale";
-import { cn } from "@/common/lib/utils";
 import type { PersonalProject } from "@/common/types/content";
 import { Button } from "@/common/ui/button";
+import { sortTechstacks } from "../utils/filterBySkill";
 
-type Props = { project: PersonalProject; loading?: ImageLoading };
+const TECH_LIMIT = 3;
 
-export const PersonalProjectCard = ({ project, loading }: Props) => {
+type Props = {
+  project: PersonalProject;
+  /** Active filters. They come first, so the card shows why it is in the results. */
+  selectedSkills: string[];
+  loading?: ImageLoading;
+};
+
+export const PersonalProjectCard = ({ project, selectedSkills, loading }: Props) => {
   const { t } = useLocale();
-  const { title, url, image, source, techstacks } = project;
+  const { title, url, image, imageFocus, source, techstacks } = project;
   const hasLiveSite = url !== source;
 
   return (
-    <article className="flex h-full flex-col rounded-card border bg-card p-2">
-      {/* Only the live site link moves the image, so a GitHub-only card stays still. */}
-      <div className={cn("relative", hasLiveSite && "group")}>
-        <SmartImage
-          src={image}
-          alt=""
-          loading={loading}
-          className="aspect-2/1 rounded-field border"
-          imageClassName="object-left-top motion-safe:group-focus-within:scale-[1.02] motion-safe:group-hover:scale-[1.02]"
-        />
-        <h2 className="px-3 pt-4 text-title">
-          {hasLiveSite ? <LiveSiteLink url={url} title={title} /> : title}
-        </h2>
-      </div>
-      <div className="flex grow flex-col justify-between gap-5 p-3">
-        <TechStackList techstacks={techstacks} limit={4} />
-        <Button asChild variant="outline" className="w-full">
-          <a href={source} target="_blank" rel="noopener noreferrer">
-            <FaGithub aria-hidden className="size-4" />
-            {t("common:ui.viewSource")}
-            <span className="sr-only">
-              : {title} ({t("common:ui.newTab")})
-            </span>
-          </a>
-        </Button>
-      </div>
+    <article>
+      <MediaCard
+        image={image}
+        imageFocus={imageFocus}
+        loading={loading}
+        className="aspect-350/230 xl:aspect-432/280"
+        shortcut={
+          // For pointers only. Keyboards and screen readers use the icon links.
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={-1}
+            aria-hidden
+            className="absolute inset-0"
+          />
+        }
+      >
+        <div className="flex items-center justify-between gap-3 pr-3 pb-3 pl-4.5 large-text:flex-col large-text:items-start xl:pr-3.5 xl:pl-5">
+          <div className="min-w-0">
+            <h2 className="text-title tracking-tight">{title}</h2>
+            <p className="text-sm">
+              {sortTechstacks(techstacks, selectedSkills).slice(0, TECH_LIMIT).join(", ")}
+            </p>
+          </div>
+          <div className="pointer-events-auto flex shrink-0 gap-1.5">
+            <CardLink href={source} label={`${t("common:ui.viewSource")}: ${title}`} icon={FaGithub} />
+            {hasLiveSite && (
+              <CardLink
+                href={url}
+                label={`${t("common:ui.viewProject")}: ${title}`}
+                icon={FiArrowUpRight}
+              />
+            )}
+          </div>
+        </div>
+      </MediaCard>
     </article>
   );
 };
 
-/** The `after` layer makes the screenshot clickable too, without a second link. */
-const LiveSiteLink = ({ url, title }: { url: string; title: string }) => {
+const CardLink = ({ href, label, icon: Icon }: { href: string; label: string; icon: IconType }) => {
   const { t } = useLocale();
 
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex items-center justify-between gap-3 after:absolute after:inset-0"
-    >
-      {title}
-      <span className="sr-only">({t("common:ui.newTab")})</span>
-      <FaExternalLinkAlt
-        aria-hidden
-        className="size-4 shrink-0 text-brand-ink transition-transform duration-250 motion-safe:group-focus-within:translate-x-1 motion-safe:group-hover:translate-x-1"
-      />
-    </a>
+    <Button asChild variant="glass" size="icon">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${label} (${t("common:ui.newTab")})`}
+      >
+        <Icon aria-hidden className="size-4.75" />
+      </a>
+    </Button>
   );
 };

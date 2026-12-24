@@ -3,6 +3,7 @@
     "title": "My Personal",
     "accent": "Projects"
   },
+  "ghost": "Personal Projects",
   "filterLabel": "Filter by technology",
   "showing": "Showing {{start}}-{{end}} of {{total}}",
   "emptyTitle": "No projects match the selected skills.",

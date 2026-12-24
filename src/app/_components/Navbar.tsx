@@ -1,38 +1,69 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
+import { useInView } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BaseInfo } from "@/common/data/profile";
+import { useRef } from "react";
+import { FiArrowRight } from "react-icons/fi";
+import { Container } from "@/common/components/Container";
+import { useLocale } from "@/common/i18n/useLocale";
+import { cn } from "@/common/lib/utils";
+import { Button, ButtonIcon } from "@/common/ui/button";
 import { useActiveSection } from "../_hooks/useActiveSection";
 import { DesktopNav } from "./DesktopNav";
-import { LinkedInButton } from "./LinkedInButton";
 import { LocaleToggle } from "./LocaleToggle";
 import { MobileNav } from "./MobileNav";
 import { HOME_IDS } from "./navLinks";
 import { ThemeToggle } from "./ThemeToggle";
+import { Wordmark } from "./Wordmark";
 
-// Layer order: scroll-to-top 40, navbar 50, scroll progress 60, skip link 70, dialog and sheet 80.
+/**
+ * Part of the page header at the top of the page, and a slimmer solid bar after that.
+ * Layer order: scroll-to-top 40, navbar and its menu 50, scroll progress 60, skip link 70, dialog 80.
+ */
 export const Navbar = () => {
+  const { t } = useLocale();
   const pathname = usePathname();
   const activeSectionId = useActiveSection(HOME_IDS, pathname === "/");
+  const pageTopRef = useRef<HTMLDivElement>(null);
+  const isAtTop = useInView(pageTopRef, { initial: true });
 
   return (
-    // `layoutRoot` keeps the active pill from drifting when the page scrolls under this fixed bar.
-    <motion.header layoutRoot className="fixed inset-x-0 top-5 z-50 px-5 md:px-8">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-full border bg-card px-3">
-        <Link href="/#home" className="flex size-[44px] shrink-0 items-center justify-center rounded-full">
-          <Image src={BaseInfo.logo} alt={BaseInfo.name} width={42} height={41} preload />
-        </Link>
-        <DesktopNav pathname={pathname} activeSectionId={activeSectionId} />
-        <div className="flex shrink-0 items-center gap-1">
-          <LinkedInButton className="mr-1 hidden sm:inline-flex" />
-          <LocaleToggle />
-          <ThemeToggle />
-          <MobileNav pathname={pathname} activeSectionId={activeSectionId} />
-        </div>
-      </div>
-    </motion.header>
+    <>
+      <div
+        ref={pageTopRef}
+        aria-hidden
+        className="pointer-events-none absolute top-0 left-0 h-4 w-px"
+      />
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow]",
+          !isAtTop && "bg-background/92 shadow-[0_1px_0_var(--border)] backdrop-blur-md",
+        )}
+      >
+        <Container
+          className={cn(
+            "flex items-center gap-2 transition-[height] duration-250 lg:gap-6",
+            isAtTop ? "h-19 lg:h-23" : "h-18",
+          )}
+        >
+          <Wordmark isCompact />
+          <DesktopNav pathname={pathname} activeSectionId={activeSectionId} />
+          <div className="ml-auto flex shrink-0 items-center gap-1 xl:ml-0">
+            <LocaleToggle />
+            <ThemeToggle />
+            <Button asChild className="ml-2 hidden lg:inline-flex">
+              <Link href="/#contact">
+                {t("common:nav.contact")}
+                <ButtonIcon>
+                  <FiArrowRight />
+                </ButtonIcon>
+              </Link>
+            </Button>
+            <MobileNav pathname={pathname} activeSectionId={activeSectionId} />
+          </div>
+        </Container>
+      </header>
+    </>
   );
 };

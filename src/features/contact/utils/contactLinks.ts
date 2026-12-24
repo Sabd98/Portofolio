@@ -1,4 +1,4 @@
-import { mailtoUrl, whatsappUrl } from "../data/channels";
+import { contactInfo, mailtoUrl, whatsappUrl } from "@/common/data/contact";
 
 export const buildMessage = (greeting: string, message: string) => `${greeting}\n\n${message.trim()}`;
 
@@ -9,7 +9,11 @@ const encode = (text: string) => encodeURIComponent(text.replace(/\p{Surrogate}/
 export const buildWhatsappLink = (text: string) => `${whatsappUrl}?text=${encode(text)}`;
 
 /** Email needs CRLF line breaks (RFC 6068). */
-export const buildEmailLink = (subject: string, body: string) => {
-  const crlfBody = body.replace(/\r?\n/g, "\r\n");
-  return `${mailtoUrl}?subject=${encode(subject)}&body=${encode(crlfBody)}`;
-};
+const encodeBody = (body: string) => encode(body.replace(/\r?\n/g, "\r\n"));
+
+export const buildMailtoLink = (subject: string, body: string) =>
+  `${mailtoUrl}?subject=${encode(subject)}&body=${encodeBody(body)}`;
+
+/** Opens a new message in Gmail with everything filled in. */
+export const buildGmailLink = (subject: string, body: string) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encode(contactInfo.email)}&su=${encode(subject)}&body=${encodeBody(body)}`;

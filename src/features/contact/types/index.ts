@@ -1,13 +1,3 @@
-import type { IconType } from "react-icons";
-
-export type ContactChannel = {
-  id: "whatsapp" | "address" | "instagram" | "facebook" | "github";
-  icon: IconType;
-  value: string;
-  /** Omitted when the channel is plain information, such as the address. */
-  href?: string;
-};
-
 export type ContactDraft = { name: string; message: string };
 
 export type ContactField = keyof ContactDraft;
@@ -17,5 +7,8 @@ export type ContactErrorCode = "name_required" | "message_required" | "message_t
 
 export type SendChannel = "whatsapp" | "email";
 
-/** What happened after a send attempt. None of these mean that the message was delivered. */
-export type SendOutcome = "opened" | "blocked" | "offline" | "email";
+/** Email goes to Gmail on computers and to the visitor's email app on phones and tablets. */
+export type SendApp = "whatsapp" | "gmail" | "emailApp";
+
+/** Why the app did not open. Without an error, the site still cannot know if the message was sent. */
+export type SendError = "blocked" | "offline";

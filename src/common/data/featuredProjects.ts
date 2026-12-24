@@ -3,6 +3,7 @@ import type { FeaturedProject } from "@/common/types/content";
 export const mainProjectData: FeaturedProject[] = [
   {
     id: 1,
+    isFavorite: true,
     url: "https://fmri-ai.com/",
     image: "/images/ai-erp-tools.webp",
     title: "FMRI-AI Research Suite",
@@ -31,8 +32,10 @@ export const mainProjectData: FeaturedProject[] = [
   },
   {
     id: 3,
+    isFavorite: true,
     url: "",
     image: "/images/HIS.jpg",
+    imageFocus: "center",
     title: "HIS (Hospital Information System)",
     year: "2023",
     company: "PT Poly Jaya Medical",
@@ -57,3 +60,5 @@ export const mainProjectData: FeaturedProject[] = [
     },
   },
 ];
+
+export const favoriteProjects = mainProjectData.filter((project) => project.isFavorite);

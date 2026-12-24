@@ -1,11 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useLocale } from "@/common/i18n/useLocale";
 import { Button, ButtonIcon } from "@/common/ui/button";
 import { Input } from "@/common/ui/input";
 import { Label } from "@/common/ui/label";
 import { Textarea } from "@/common/ui/textarea";
-import type { ContactDraft, ContactErrorCode, ContactField } from "../types";
+import { useContactForm } from "../hooks/useContactForm";
+import type { ContactErrorCode } from "../types";
 import { focusInView } from "../utils/focusInView";
 import { MESSAGE_LIMIT } from "../utils/validateDraft";
 import { FieldError } from "./FieldError";
@@ -14,32 +15,19 @@ import { MessageCounter } from "./MessageCounter";
 type Props = {
   /** Id of the section heading, which names the form. */
   titleId: string;
-  draft: ContactDraft;
-  errors: Record<ContactField, ContactErrorCode | null>;
-  /** Moves focus to the message when the form comes back after "Edit message". */
-  autoFocusMessage: boolean;
-  onChange: (field: ContactField, value: string) => void;
-  onBlur: (field: ContactField) => void;
-  onSubmit: React.SubmitEventHandler<HTMLFormElement>;
 };
 
-export const ContactForm = ({
-  titleId,
-  draft,
-  errors,
-  autoFocusMessage,
-  onChange,
-  onBlur,
-  onSubmit,
-}: Props) => {
+/** A double click must not open the app twice. */
+const ignoreRepeatedClick = (event: React.MouseEvent) => {
+  if (event.detail > 1) event.preventDefault();
+};
+
+export const ContactForm = ({ titleId }: Props) => {
   const { t, locale } = useLocale();
+  const { draft, errors, sendError, changeField, blurField, submit } = useContactForm();
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const isMessageEmpty = !draft.message.trim();
   const excess = new Intl.NumberFormat(locale).format(draft.message.length - MESSAGE_LIMIT);
-
-  useEffect(() => {
-    if (autoFocusMessage) focusInView(messageRef.current);
-  }, [autoFocusMessage]);
 
   const getErrorText = (code: ContactErrorCode | null) =>
     code && t(`contact:error.${code}`, { excess });
@@ -53,10 +41,15 @@ export const ContactForm = ({
   };
 
   return (
-    <form noValidate aria-labelledby={titleId} onSubmit={onSubmit}>
-      <p className="text-sm text-muted-foreground">{t("contact:form.required")}</p>
+    <form
+      noValidate
+      aria-labelledby={titleId}
+      onSubmit={submit}
+      className="rounded-3xl bg-card p-5 text-card-foreground lg:p-7 dark:bg-background"
+    >
+      <p className="text-xs text-muted-foreground">{t("contact:form.required")}</p>
 
-      <div className="mt-5">
+      <div className="mt-3.5">
         <Label htmlFor="contact-name">{t("contact:form.name")}</Label>
         <Input
           id="contact-name"
@@ -66,9 +59,9 @@ export const ContactForm = ({
           autoComplete="name"
           enterKeyHint={isMessageEmpty ? "next" : "go"}
           value={draft.name}
-          onChange={(event) => onChange("name", event.target.value)}
+          onChange={(event) => changeField("name", event.target.value)}
           onKeyDown={handleNameKeyDown}
-          onBlur={() => onBlur("name")}
+          onBlur={() => blurField("name")}
           aria-invalid={errors.name ? true : undefined}
           aria-describedby={errors.name ? "contact-name-error" : undefined}
           className="mt-2 scroll-mt-10"
@@ -76,7 +69,7 @@ export const ContactForm = ({
         <FieldError id="contact-name-error" message={getErrorText(errors.name)} />
       </div>
 
-      <div className="mt-5">
+      <div className="mt-3.5">
         <Label htmlFor="contact-message">{t("contact:form.message")}</Label>
         <Textarea
           ref={messageRef}
@@ -84,15 +77,15 @@ export const ContactForm = ({
           name="message"
           required
           value={draft.message}
-          onChange={(event) => onChange("message", event.target.value)}
-          onBlur={() => onBlur("message")}
+          onChange={(event) => changeField("message", event.target.value)}
+          onBlur={() => blurField("message")}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={
             errors.message ? "contact-message-help contact-message-error" : "contact-message-help"
           }
           className="mt-2 block scroll-mt-10"
         />
-        <div className="mt-2 flex items-start justify-between gap-4 text-sm text-muted-foreground">
+        <div className="mt-2 flex items-start justify-between gap-4 text-xs text-muted-foreground">
           <p id="contact-message-help">{t("contact:form.messageHelp")}</p>
           <MessageCounter length={draft.message.length} />
         </div>
@@ -100,8 +93,8 @@ export const ContactForm = ({
       </div>
 
       {/* WhatsApp stays first: Enter in the name field uses the first submit button. */}
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <Button type="submit" name="channel" value="whatsapp" className="w-full sm:w-fit">
+      <div onClickCapture={ignoreRepeatedClick} className="mt-5 flex flex-wrap gap-2.5">
+        <Button type="submit" name="channel" value="whatsapp">
           {t("contact:form.submitWhatsapp")}
           <ButtonIcon>
             <FaWhatsapp />
@@ -112,10 +105,15 @@ export const ContactForm = ({
           name="channel"
           value="email"
           variant="outline"
-          className="w-full sm:w-fit"
         >
           {t("contact:form.submitEmail")}
         </Button>
+      </div>
+      <div role="alert">
+        <FieldError
+          id="contact-send-error"
+          message={sendError && t(`contact:error.${sendError}`)}
+        />
       </div>
     </form>
   );

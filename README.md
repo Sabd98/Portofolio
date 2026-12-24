@@ -26,10 +26,10 @@ A personal portfolio site showcasing professional experience, skills, and projec
 
 ## Features
 
-- **Home page** with hero, stats, about, career, services, skills, work, FAQ, and contact sections
+- **Home page** with hero, about, stats, career, services, skills, work, FAQ, and contact sections
 - **Featured Projects** (`/project`): company work with a year filter and a detail dialog
 - **Personal Projects** (`/personal`): side projects, 9 per page, with skill filters
-- **Contact form** that opens WhatsApp or an email app with the message filled in
+- **Contact form** that opens WhatsApp or Gmail (the email app on phones) with the message filled in
 - **Light and dark themes** that follow the system on the first visit and are saved after that
 - **English and Indonesian**, with the choice saved
 - **Scroll animations** that respect the "reduce motion" system setting
@@ -53,7 +53,7 @@ Code follows a feature-driven structure. Imports go one way: `app` → `features
 │   └── common/                # Shared by several features
 │       ├── ui/                # shadcn components
 │       ├── components/        # Shared components
-│       ├── data/              # Profile, career, projects, skills
+│       ├── data/              # Profile, contact, career, projects, skills
 │       ├── i18n/              # Language setup
 │       └── hooks/ lib/ types/
 ├── components.json            # shadcn configuration
@@ -120,12 +120,12 @@ docker stop portofolio
 | Name, hero roles, short description, CV link | `src/common/data/profile.ts` |
 | About text and titles | `src/features/about/data/about.ts` |
 | Career history (newest first) | `src/common/data/career.ts` |
-| Company projects | `src/common/data/featuredProjects.ts` |
+| Company projects | `src/common/data/featuredProjects.ts`. `isFavorite` puts a project on the home page and in the footer. |
 | Personal projects | `src/common/data/personalProjects.ts` |
 | Skills | `src/common/data/skills.ts`, icon in `src/features/skills/utils/skillIcons.ts` |
 | Services | `src/features/services/data/services.ts` |
 | FAQ | `src/features/faq/data/faq.ts` |
-| Phone, email, social links | `src/features/contact/data/channels.ts` |
+| Phone, email, address, social links | `src/common/data/contact.ts` |
 | Buttons, headings, and other labels | `locales/en/*.json` and `locales/id/*.json` |
 | CV file | `public/myCV.pdf` |
 

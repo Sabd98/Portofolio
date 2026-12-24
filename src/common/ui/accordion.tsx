@@ -2,11 +2,46 @@
 
 import { Accordion as AccordionPrimitive } from "radix-ui";
 import * as React from "react";
-import { FaChevronDown } from "react-icons/fa";
+import { FiChevronDown } from "react-icons/fi";
 import { cn } from "@/common/lib/utils";
 
-function Accordion(props: React.ComponentProps<typeof AccordionPrimitive.Root>) {
-  return <AccordionPrimitive.Root data-slot="accordion" {...props} />;
+const DESKTOP = "(min-width: 64rem)";
+
+const subscribeToDesktop = (onChange: () => void) => {
+  const query = window.matchMedia(DESKTOP);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+
+type AccordionProps = Omit<
+  React.ComponentProps<"div">,
+  "defaultValue" | "dir"
+> & {
+  /** Value of the row that starts open on desktop. On phones every row starts closed. */
+  initialRow: string;
+};
+
+/** Several rows can stay open: closing one above the tapped row would move the page. */
+function Accordion({ initialRow, className, ...props }: AccordionProps) {
+  const isDesktop = React.useSyncExternalStore(
+    subscribeToDesktop,
+    () => window.matchMedia(DESKTOP).matches,
+    () => true,
+  );
+  /** `null` until the visitor opens or closes a row. */
+  const [openRows, setOpenRows] = React.useState<string[] | null>(null);
+
+  return (
+    <AccordionPrimitive.Root
+      type="multiple"
+      data-slot="accordion"
+      data-pristine={openRows === null || undefined}
+      value={openRows ?? (isDesktop ? [initialRow] : [])}
+      onValueChange={setOpenRows}
+      className={cn("group/accordion", className)}
+      {...props}
+    />
+  );
 }
 
 function AccordionItem({
@@ -16,7 +51,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("border-b last:border-b-0", className)}
+      className={cn("border-t", className)}
       {...props}
     />
   );
@@ -39,13 +74,17 @@ function AccordionTrigger({
         <AccordionPrimitive.Trigger
           data-slot="accordion-trigger"
           className={cn(
-            "flex w-full items-center justify-between gap-4 rounded-field py-5 text-left font-semibold [&[data-state=open]>svg]:rotate-180",
+            "flex w-full items-center justify-between gap-5 rounded-field text-left font-semibold [&[data-state=open]>svg]:rotate-180",
             className,
           )}
           {...props}
         >
           {children}
-          <FaChevronDown aria-hidden className="size-4 shrink-0 transition-transform duration-250" />
+          {/* Before hydration a phone already shows the first row as closed, see `AccordionContent`. */}
+          <FiChevronDown
+            aria-hidden
+            className="size-5 shrink-0 transition-transform duration-250 max-lg:group-data-pristine/accordion:rotate-0!"
+          />
         </AccordionPrimitive.Trigger>
       </Heading>
     </AccordionPrimitive.Header>
@@ -68,11 +107,13 @@ function AccordionContent({
       data-slot="accordion-content"
       className={cn(
         "overflow-hidden data-[state=closed]:animate-accordion-up",
+        // The server HTML has the first row open. Hidden here, it never flashes or moves a phone page.
+        "max-lg:group-data-pristine/accordion:hidden",
         isHydrated && "data-[state=open]:animate-accordion-down",
       )}
       {...props}
     >
-      <div className={cn("pt-2 pb-6", className)}>{children}</div>
+      <div className={cn("pb-6", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }

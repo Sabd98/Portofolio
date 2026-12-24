@@ -18,12 +18,19 @@ export type CareerItem = {
   techstacks?: string;
 };
 
-export type FeaturedProject = {
-  id: number;
-  /** Empty string when the project is private. */
-  url: string;
+type ProjectImage = {
   /** Empty string when there is no screenshot. */
   image: string;
+  /** Part of a wide screenshot that stays visible in a card. Defaults to the left edge. */
+  imageFocus?: "center";
+};
+
+export type FeaturedProject = ProjectImage & {
+  id: number;
+  /** Shown on the home page and in the footer. `/project` lists every project. */
+  isFavorite?: true;
+  /** Empty string when the project is private. */
+  url: string;
   title: string;
   year: string;
   company: string;
@@ -32,9 +39,8 @@ export type FeaturedProject = {
   description: Localized;
 };
 
-export type PersonalProject = {
+export type PersonalProject = ProjectImage & {
   id: number;
-  image: string;
   url: string;
   source: string;
   title: string;

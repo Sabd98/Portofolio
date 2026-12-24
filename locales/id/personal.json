@@ -3,6 +3,7 @@
     "title": "Proyek",
     "accent": "Pribadi"
   },
+  "ghost": "Proyek Pribadi",
   "filterLabel": "Saring berdasarkan teknologi",
   "showing": "Menampilkan {{start}}-{{end}} dari {{total}}",
   "emptyTitle": "Tidak ada proyek yang cocok dengan keahlian terpilih.",

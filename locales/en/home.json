@@ -1,7 +1,8 @@
 {
   "hero": {
     "downloadCv": "Download CV",
-    "currentRole": "Current role"
+    "currentRole": "Current role",
+    "ghost": "Fullstack Developer"
   },
   "stats": {
     "label": "Portfolio in numbers",

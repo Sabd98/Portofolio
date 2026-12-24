@@ -1,53 +1,33 @@
+import { FaWhatsapp } from "react-icons/fa";
+import { FiMapPin } from "react-icons/fi";
+import { contactInfo, whatsappUrl } from "@/common/data/contact";
 import { useLocale } from "@/common/i18n/useLocale";
-import { cn } from "@/common/lib/utils";
-import { contactChannels } from "../data/channels";
-import type { ContactChannel } from "../types";
 
-const ChannelContent = ({ id, icon: Icon, value, href }: ContactChannel) => {
-  const { t } = useLocale();
-
-  return (
-    <>
-      <Icon aria-hidden className="size-6 shrink-0 text-muted-foreground" />
-      <span className="min-w-0">
-        <span className="block text-sm text-muted-foreground">{t(`contact:${id}`)} </span>
-        <span
-          className={cn(
-            "block font-semibold",
-            href && "text-brand-ink underline-offset-4 group-hover:underline",
-          )}
-        >
-          {value}
-        </span>
-      </span>
-    </>
-  );
-};
+const ROW = "flex min-h-11 w-fit items-center gap-3";
 
 export const ContactChannels = () => {
-  const { t } = useLocale();
+  const { t, pick } = useLocale();
 
   return (
-    <ul className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-[repeat(5,auto)] xl:grid-cols-5">
-      {contactChannels.map((channel) => (
-        <li key={channel.id}>
-          {channel.href ? (
-            <a
-              href={channel.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex min-h-11 w-fit items-center gap-3 rounded-field"
-            >
-              <ChannelContent {...channel} />
-              <span className="sr-only">({t("common:ui.newTab")})</span>
-            </a>
-          ) : (
-            <div className="flex min-h-11 items-center gap-3">
-              <ChannelContent {...channel} />
-            </div>
-          )}
-        </li>
-      ))}
+    <ul className="mt-4 grid gap-1">
+      <li>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${ROW} underline-offset-4 hover:underline`}
+        >
+          <FaWhatsapp aria-hidden className="size-5" />
+          <span className="sr-only">{t("contact:whatsapp")}</span>
+          {contactInfo.phone}
+          <span className="sr-only">({t("common:ui.newTab")})</span>
+        </a>
+      </li>
+      <li className={ROW}>
+        <FiMapPin aria-hidden className="size-5" />
+        <span className="sr-only">{t("contact:address")}</span>
+        {pick(contactInfo.address)}
+      </li>
     </ul>
   );
 };

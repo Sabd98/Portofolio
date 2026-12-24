@@ -6,9 +6,6 @@
     "contact": "Contact",
     "projects": "Projects",
     "personal": "Personal Projects",
-    "linkedin": "LinkedIn",
-    "open": "Open navigation menu",
-    "close": "Close navigation menu",
     "main": "Main",
     "menu": "Navigation menu",
     "skip": "Skip to content",
@@ -24,8 +21,6 @@
     "privateOnly": "Private Only",
     "noImage": "No Image Available",
     "close": "Close",
-    "more": "More",
-    "showLess": "Show Less",
     "showAll": "Show All",
     "loading": "Loading",
     "newTab": "opens in a new tab"
@@ -40,6 +35,6 @@
   },
   "footer": {
     "rights": "All Rights Reserved.",
-    "nav": "Footer"
+    "navigation": "Navigation"
   }
 }

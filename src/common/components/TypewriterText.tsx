@@ -8,7 +8,7 @@ type Props = { texts: string[] };
 const Line = ({ text, className }: { text: string; className?: string }) => (
   <span className={cn("col-start-1 row-start-1", className)}>
     {text}
-    <span className="ml-px inline-block h-[1em] w-0.5 animate-caret-blink bg-current align-[-0.15em] motion-reduce:hidden" />
+    <span className="ml-[0.08em] inline-block h-[0.85em] w-[max(0.06em,2px)] animate-caret-blink bg-current align-[-0.08em] motion-reduce:hidden" />
   </span>
 );
 

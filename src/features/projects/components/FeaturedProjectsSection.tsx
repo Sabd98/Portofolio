@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { Container } from "@/common/components/Container";
 import { EmptyState } from "@/common/components/EmptyState";
 import { FilterPills } from "@/common/components/FilterPills";
-import { SectionHeading } from "@/common/components/SectionHeading";
+import { PageHeader } from "@/common/components/PageHeader";
 import { useLocale } from "@/common/i18n/useLocale";
 import { rowLoading } from "@/common/lib/imageLoading";
 import { DURATION } from "@/common/lib/motion";
@@ -37,14 +37,13 @@ export const FeaturedProjectsSection = () => {
   };
 
   return (
-    <section className="pb-16 pt-32 md:pt-40">
-      <Container>
-        <SectionHeading
-          title={t("projects:heading.title")}
-          accent={t("projects:heading.accent")}
-          as="h1"
-        />
-        <div ref={filtersRef} className="mt-6">
+    <>
+      <PageHeader
+        title={t("projects:heading.title")}
+        accent={t("projects:heading.accent")}
+        ghost={t("projects:ghost")}
+      >
+        <div ref={filtersRef}>
           <FilterPills
             label={t("projects:filterLabel")}
             options={[
@@ -55,6 +54,8 @@ export const FeaturedProjectsSection = () => {
             onToggle={changeYear}
           />
         </div>
+      </PageHeader>
+      <Container className="pt-12 pb-9.5 lg:pb-26">
         {/* Names the filter too: two years with the same count would otherwise not be announced. */}
         <p aria-live="polite" className="sr-only">
           {t("projects:results", {
@@ -62,9 +63,9 @@ export const FeaturedProjectsSection = () => {
             filter: year === "all" ? t("projects:all") : year,
           })}
         </p>
-        <div ref={resultsRef} className="mt-10">
+        <div ref={resultsRef}>
           {projects.length > 0 ? (
-            <ul className="grid gap-6 md:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {projects.map((project, index) => (
                 <li key={project.id}>
                   <FeaturedProjectCard project={project} loading={rowLoading(index, 2)} />
@@ -81,6 +82,6 @@ export const FeaturedProjectsSection = () => {
           )}
         </div>
       </Container>
-    </section>
+    </>
   );
 };

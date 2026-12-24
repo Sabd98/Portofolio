@@ -1,10 +1,22 @@
 import { useState, useSyncExternalStore } from "react";
 import { useLocale } from "@/common/i18n/useLocale";
-import type { ContactDraft, ContactErrorCode, ContactField, SendChannel, SendOutcome } from "../types";
-import { buildEmailLink, buildMessage, buildWhatsappLink } from "../utils/contactLinks";
+import type {
+  ContactDraft,
+  ContactErrorCode,
+  ContactField,
+  SendApp,
+  SendChannel,
+  SendError,
+} from "../types";
+import {
+  buildGmailLink,
+  buildMailtoLink,
+  buildMessage,
+  buildWhatsappLink,
+} from "../utils/contactLinks";
 import { draftStore } from "../utils/draftStore";
 import { focusInView } from "../utils/focusInView";
-import { openEmail, openWhatsapp } from "../utils/openChannel";
+import { getApp, openApp } from "../utils/openApp";
 import { validateField } from "../utils/validateDraft";
 
 const FIELDS: ContactField[] = ["name", "message"];
@@ -19,14 +31,15 @@ export const useContactForm = () => {
     name: "untouched",
     message: "untouched",
   });
-  const [outcome, setOutcome] = useState<SendOutcome | null>(null);
-  const [attempts, setAttempts] = useState(0);
+  const [sendError, setSendError] = useState<SendError | null>(null);
 
   const name = draft.name.trim();
   const text = buildMessage(t("contact:outgoing.greeting", { name }), draft.message);
-  const links: Record<SendChannel, string> = {
+  const subject = t("contact:outgoing.subject", { name });
+  const links: Record<SendApp, string> = {
     whatsapp: buildWhatsappLink(text),
-    email: buildEmailLink(t("contact:outgoing.subject", { name }), text),
+    gmail: buildGmailLink(subject, text),
+    emailApp: buildMailtoLink(subject, text),
   };
 
   const getError = (field: ContactField): ContactErrorCode | null =>
@@ -45,13 +58,10 @@ export const useContactForm = () => {
     if (statuses[field] === "corrected" && validateField(field, draft)) setStatus(field, "invalid");
   };
 
-  const showOutcome = (next: SendOutcome) => {
-    setOutcome(next);
-    setAttempts((count) => count + 1);
+  const send = (channel: SendChannel) => {
+    const app = getApp(channel);
+    setSendError(openApp(app, links[app]));
   };
-
-  const send = (channel: SendChannel) =>
-    showOutcome(channel === "email" ? openEmail(links.email) : openWhatsapp(links.whatsapp));
 
   const submit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -68,25 +78,12 @@ export const useContactForm = () => {
     send(submitter?.value === "email" ? "email" : "whatsapp");
   };
 
-  /** The panel link opens the app by itself. This stops WhatsApp when offline and updates the panel. */
-  const reopen = (event: React.MouseEvent) => {
-    if (outcome === "email") return showOutcome("email");
-    if (!navigator.onLine) event.preventDefault();
-    showOutcome(navigator.onLine ? "opened" : "offline");
-  };
-
   return {
     draft,
     errors: { name: getError("name"), message: getError("message") },
-    outcome,
-    attempts,
-    text,
-    links,
+    sendError,
     changeField,
     blurField,
     submit,
-    send,
-    reopen,
-    edit: () => setOutcome(null),
   };
 };

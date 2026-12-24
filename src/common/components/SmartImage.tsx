@@ -2,13 +2,16 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { FaImage } from "react-icons/fa";
+import { FiImage } from "react-icons/fi";
 import { useLocale } from "@/common/i18n/useLocale";
 import { cn } from "@/common/lib/utils";
 import { Skeleton } from "@/common/ui/skeleton";
 
 /** `preload`: the main image of the first screen. `eager`: others in the first row. */
 export type ImageLoading = "preload" | "eager" | "lazy";
+
+/** `low` also stops React from preloading the image, so it does not compete with the main one. */
+const PRIORITY = { preload: "high", eager: "low", lazy: undefined } as const;
 
 type Props = {
   /** An empty string shows the "no image" fallback. */
@@ -18,6 +21,8 @@ type Props = {
   className?: string;
   imageClassName?: string;
   loading?: ImageLoading;
+  /** For an image with a transparent background: no box behind it while it loads. */
+  isCutout?: boolean;
 };
 
 /**
@@ -30,6 +35,7 @@ export const SmartImage = ({
   className,
   imageClassName,
   loading = "lazy",
+  isCutout = false,
 }: Props) => {
   const { t } = useLocale();
   const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
@@ -39,19 +45,21 @@ export const SmartImage = ({
   return (
     <div className={cn("relative overflow-hidden", className)}>
       {isMissing ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-muted text-muted-foreground">
-          <FaImage aria-hidden className="size-8" />
-          <span className="text-sm">{t("common:ui.noImage")}</span>
+        // The lower part stays free for the caption of `MediaCard`. On the smallest phones that leaves
+        // room for the icon only.
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-media pb-[26%] text-white">
+          <FiImage aria-hidden className="size-9" />
+          <span className="text-compact max-[22rem]:sr-only">{t("common:ui.noImage")}</span>
         </div>
       ) : (
         <>
-          {status === "loading" && <Skeleton className="absolute inset-0 rounded-none" />}
+          {status === "loading" && !isCutout && <Skeleton className="absolute inset-0 rounded-none" />}
           <Image
             src={src}
             alt={alt}
             fill
             preload={isPreloaded}
-            fetchPriority={isPreloaded ? "high" : undefined}
+            fetchPriority={PRIORITY[loading]}
             loading={isPreloaded ? undefined : loading}
             onLoad={() => setStatus("loaded")}
             onError={() => setStatus("error")}

@@ -6,9 +6,6 @@
     "contact": "Kontak",
     "projects": "Proyek",
     "personal": "Proyek Pribadi",
-    "linkedin": "LinkedIn",
-    "open": "Buka menu navigasi",
-    "close": "Tutup menu navigasi",
     "main": "Utama",
     "menu": "Menu navigasi",
     "skip": "Lompat ke konten",
@@ -24,8 +21,6 @@
     "privateOnly": "Privat",
     "noImage": "Gambar belum tersedia",
     "close": "Tutup",
-    "more": "Lainnya",
-    "showLess": "Lebih Sedikit",
     "showAll": "Tampilkan Semua",
     "loading": "Memuat",
     "newTab": "buka di tab baru"
@@ -40,6 +35,6 @@
   },
   "footer": {
     "rights": "Hak cipta dilindungi.",
-    "nav": "Footer"
+    "navigation": "Navigasi"
   }
 }

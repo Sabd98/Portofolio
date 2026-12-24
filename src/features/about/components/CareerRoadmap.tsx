@@ -1,6 +1,7 @@
 "use client";
 
-import { SectionHeading } from "@/common/components/SectionHeading";
+import { Container } from "@/common/components/Container";
+import { SectionHeader } from "@/common/components/SectionHeader";
 import { timelineInfo } from "@/common/data/career";
 import { useLocale } from "@/common/i18n/useLocale";
 import {
@@ -11,45 +12,41 @@ import {
 } from "@/common/ui/accordion";
 import { formatPeriod } from "../utils/formatPeriod";
 import { CareerDetails } from "./CareerDetails";
-import { TimelineProgress } from "./TimelineProgress";
 
 export const CareerRoadmap = () => {
   const { t, locale } = useLocale();
 
   return (
-    <div className="mt-20 md:mt-28">
-      <SectionHeading
-        title={t("home:about.career.title")}
-        accent={t("home:about.career.accent")}
-        as="h3"
-      />
-      <p className="mt-3 text-muted-foreground">{t("home:about.careerHint")}</p>
+    <div className="bg-band py-9.5 lg:py-26">
+      <Container>
+        <SectionHeader
+          title={t("home:about.career.title")}
+          accent={t("home:about.career.accent")}
+          as="h3"
+        >
+          <p className="max-w-100 text-muted-foreground">{t("home:about.careerHint")}</p>
+        </SectionHeader>
 
-      <div className="relative mt-8 pl-6 md:pl-8">
-        <TimelineProgress />
-        {/* Several rows can stay open: closing one above the tapped row would move the page. */}
-        <Accordion type="multiple" defaultValue={timelineInfo.slice(0, 1).map((item) => item.company)}>
+        <Accordion initialRow={timelineInfo[0].company}>
           {timelineInfo.map((item) => (
-            <AccordionItem key={item.company} value={item.company}>
-              <AccordionTrigger headingAs="h4">
-                <span className="grid gap-1 md:grid-cols-[14rem_1fr] md:items-baseline md:gap-6">
-                  <span className="font-normal text-muted-foreground">
+            <AccordionItem key={item.company} value={item.company} className="border-rule">
+              <AccordionTrigger headingAs="h4" className="py-5 lg:gap-6 lg:py-6">
+                <span className="grid grow gap-0.5 lg:grid-cols-[13.125rem_1fr_auto] lg:items-center lg:gap-6">
+                  <span className="text-compact font-normal text-muted-foreground">
                     {formatPeriod(item, locale, t("home:about.present"))}
                   </span>
-                  <span>
-                    <span className="block text-title">{item.company}</span>
-                    <span className="block font-normal text-muted-foreground">{item.position}</span>
-                  </span>
+                  <span className="text-h3">{item.position}</span>
+                  <span className="text-title font-normal">{item.company}</span>
                 </span>
               </AccordionTrigger>
-              {/* 62 = the period column plus its gap, so details line up with the company name. */}
-              <AccordionContent className="md:pl-62">
+              {/* 58.5 = the period column plus its gap, so details line up with the position. */}
+              <AccordionContent className="pb-7 lg:pt-1 lg:pb-9 lg:pl-58.5">
                 <CareerDetails item={item} />
               </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
-      </div>
+      </Container>
     </div>
   );
 };

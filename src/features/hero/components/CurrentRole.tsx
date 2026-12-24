@@ -9,9 +9,9 @@ export const CurrentRole = () => {
 
   if (!currentJob?.position) return null;
   return (
-    <dl className="absolute right-5 bottom-5 left-5 w-fit rounded-card border bg-card px-5 py-3 text-sm lg:right-8 lg:bottom-8 lg:left-auto">
-      <dt className="text-muted-foreground">{t("home:hero.currentRole")}</dt>
-      <dd className="font-semibold">
+    <dl>
+      <dt className="text-compact text-muted-foreground">{t("home:hero.currentRole")}</dt>
+      <dd className="text-[1.0625rem] leading-snug font-semibold">
         {currentJob.position}, {currentJob.company}
       </dd>
     </dl>

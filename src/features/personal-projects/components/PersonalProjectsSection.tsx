@@ -5,14 +5,18 @@ import { useRef } from "react";
 import { flushSync } from "react-dom";
 import { Container } from "@/common/components/Container";
 import { EmptyState } from "@/common/components/EmptyState";
-import { SectionHeading } from "@/common/components/SectionHeading";
+import { FilterPills } from "@/common/components/FilterPills";
+import { PageHeader } from "@/common/components/PageHeader";
 import { useLocale } from "@/common/i18n/useLocale";
 import { rowLoading } from "@/common/lib/imageLoading";
 import { DURATION } from "@/common/lib/motion";
 import { usePersonalProjects } from "../hooks/usePersonalProjects";
+import { getVisibleSkills } from "../utils/filterBySkill";
 import { Pagination } from "./Pagination";
 import { PersonalProjectCard } from "./PersonalProjectCard";
-import { SkillFilter } from "./SkillFilter";
+
+const ALL = "all";
+const skillOptions = getVisibleSkills().map(({ title }) => ({ value: title, label: title }));
 
 /** Content of `/personal`. */
 export const PersonalProjectsSection = () => {
@@ -60,18 +64,20 @@ export const PersonalProjectsSection = () => {
   };
 
   return (
-    <section className="pb-16 pt-32 md:pt-40">
-      <Container>
-        <SectionHeading
-          title={t("personal:heading.title")}
-          accent={t("personal:heading.accent")}
-          as="h1"
+    <>
+      <PageHeader
+        title={t("personal:heading.title")}
+        accent={t("personal:heading.accent")}
+        ghost={t("personal:ghost")}
+      >
+        <FilterPills
+          label={t("personal:filterLabel")}
+          options={[{ value: ALL, label: t("personal:all") }, ...skillOptions]}
+          selected={selectedSkills.length > 0 ? selectedSkills : [ALL]}
+          onToggle={(value) => (value === ALL ? handleClearSkills() : handleToggleSkill(value))}
         />
-        <SkillFilter
-          selected={selectedSkills}
-          onToggle={handleToggleSkill}
-          onClear={handleClearSkills}
-        />
+      </PageHeader>
+      <Container className="pt-12 pb-9.5 lg:pb-26">
         {/* Separate from the visible range: page changes move focus there and must not be read twice. */}
         <p aria-live="polite" className="sr-only">
           {t("personal:results", {
@@ -79,16 +85,20 @@ export const PersonalProjectsSection = () => {
             filter: selectedSkills.join(", ") || t("personal:all"),
           })}
         </p>
-        <div ref={resultsRef} className="mt-6">
+        <div ref={resultsRef}>
           {total > 0 ? (
             <>
-              <p ref={rangeRef} tabIndex={-1} className="w-fit scroll-mt-4 text-sm text-muted-foreground">
+              <p ref={rangeRef} tabIndex={-1} className="mb-4.5 w-fit scroll-mt-4 text-compact text-muted-foreground">
                 {t("personal:showing", { start, end, total })}
               </p>
-              <ul className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                 {visibleProjects.map((project, index) => (
                   <li key={project.id}>
-                    <PersonalProjectCard project={project} loading={rowLoading(index, 3)} />
+                    <PersonalProjectCard
+                      project={project}
+                      selectedSkills={selectedSkills}
+                      loading={rowLoading(index, 3)}
+                    />
                   </li>
                 ))}
               </ul>
@@ -106,6 +116,6 @@ export const PersonalProjectsSection = () => {
           <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
         )}
       </Container>
-    </section>
+    </>
   );
 };

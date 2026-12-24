@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { FaArrowUp } from "react-icons/fa";
+import { FiArrowUp } from "react-icons/fi";
 import { useLocale } from "@/common/i18n/useLocale";
 import { DURATION, EASE_STANDARD } from "@/common/lib/motion";
 import { Button } from "@/common/ui/button";
@@ -44,9 +44,9 @@ export const ScrollToTop = () => {
               size="icon"
               aria-label={t("common:nav.scrollTop")}
               onClick={scrollToTop}
-              className="bg-card"
+              className="border-input bg-card hover:bg-muted"
             >
-              <FaArrowUp aria-hidden />
+              <FiArrowUp aria-hidden className="size-4.5" />
             </Button>
           </motion.div>
         )}

@@ -72,6 +72,7 @@ export const projectData: PersonalProject[] = [
   {
     id: 9,
     image: "/images/p9.webp",
+    imageFocus: "center",
     url: "https://job-taker.vercel.app/",
     source: "https://github.com/Sabd98/job-taker",
     title: "JobTaker",

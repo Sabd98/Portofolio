@@ -22,8 +22,7 @@ export const BaseInfo = {
     en: "I build fullstack web apps, from the database to the interface. Based in South Tangerang, Indonesia.",
     id: "Saya membangun aplikasi web fullstack, dari database sampai antarmuka. Berdomisili di Tangerang Selatan.",
   } satisfies Localized,
-  profilePic: "/images/myself-1000.webp",
+  profilePic: "/images/portrait-1200.webp",
   logo: "/images/logo-128.webp",
   cv: { href: "/myCV.pdf", fileName: "Sabda_Avicenna_CV_Eng.pdf" },
-  linkedin: "https://www.linkedin.com/in/sabda-avicenna",
 };

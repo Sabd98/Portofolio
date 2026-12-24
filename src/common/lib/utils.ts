@@ -5,7 +5,7 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ["display", "h1", "h2", "h3", "title", "lead"],
+      text: ["display", "h1", "figure", "h2", "role", "quote", "h3", "title", "lead", "compact"],
       radius: ["panel", "card", "field"],
       ease: ["standard"],
     },

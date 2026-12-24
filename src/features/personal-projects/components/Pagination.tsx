@@ -1,6 +1,6 @@
 "use client";
 
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { useLocale } from "@/common/i18n/useLocale";
 import { Button } from "@/common/ui/button";
 
@@ -13,17 +13,18 @@ export const Pagination = ({ page, totalPages, onChange }: Props) => {
   return (
     <nav
       aria-label={t("personal:pagination")}
-      className="mt-12 flex flex-wrap items-center justify-center gap-2"
+      className="mt-10 flex flex-wrap items-center justify-center gap-2"
     >
-      <Button
-        variant="outline"
-        size="icon"
-        aria-label={t("personal:previousPage")}
-        disabled={page === 1}
-        onClick={() => onChange(page - 1)}
-      >
-        <FaChevronLeft aria-hidden />
-      </Button>
+      {page > 1 && (
+        <Button
+          variant="soft"
+          size="icon"
+          aria-label={t("personal:previousPage")}
+          onClick={() => onChange(page - 1)}
+        >
+          <FiArrowLeft aria-hidden className="size-4" />
+        </Button>
+      )}
       {pages.map((number) => (
         <Button
           key={number}
@@ -35,15 +36,16 @@ export const Pagination = ({ page, totalPages, onChange }: Props) => {
           {number}
         </Button>
       ))}
-      <Button
-        variant="outline"
-        size="icon"
-        aria-label={t("personal:nextPage")}
-        disabled={page === totalPages}
-        onClick={() => onChange(page + 1)}
-      >
-        <FaChevronRight aria-hidden />
-      </Button>
+      {page < totalPages && (
+        <Button
+          variant="soft"
+          size="icon"
+          aria-label={t("personal:nextPage")}
+          onClick={() => onChange(page + 1)}
+        >
+          <FiArrowRight aria-hidden className="size-4" />
+        </Button>
+      )}
     </nav>
   );
 };

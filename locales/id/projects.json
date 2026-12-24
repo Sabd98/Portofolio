@@ -3,6 +3,7 @@
     "title": "Proyek",
     "accent": "Unggulan"
   },
+  "ghost": "Proyek Unggulan",
   "filterLabel": "Tahun",
   "all": "Semua",
   "results_one": "{{filter}}: {{count}} proyek",
