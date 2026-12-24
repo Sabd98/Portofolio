@@ -1,18 +1,24 @@
 # syntax=docker/dockerfile:1
 
-# ---- Build Stage ----
-FROM oven/bun:1-alpine AS builder
+# ---- Dependencies (bun, from bun.lock) ----
+FROM oven/bun:1-alpine AS deps
 
 WORKDIR /app
 
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
-COPY . .
-RUN bun run build
+# ---- Build (same Node version as the runner) ----
+FROM node:24-alpine AS builder
 
-# ---- Runner Stage ----
-FROM node:20-alpine AS runner
+WORKDIR /app
+
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build
+
+# ---- Runner ----
+FROM node:24-alpine AS runner
 
 WORKDIR /app
 

@@ -1,0 +1,16 @@
+{
+  "heading": {
+    "title": "My Personal",
+    "accent": "Projects"
+  },
+  "filterLabel": "Filter by technology",
+  "showing": "Showing {{start}}-{{end}} of {{total}}",
+  "emptyTitle": "No projects match the selected skills.",
+  "emptyBody": "Remove a filter or show every project.",
+  "pagination": "Pagination",
+  "all": "All",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "results_one": "{{filter}}: {{count}} project",
+  "results_other": "{{filter}}: {{count}} projects"
+}

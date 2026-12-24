@@ -1,0 +1,14 @@
+{
+  "heading": {
+    "title": "Proyek",
+    "accent": "Unggulan"
+  },
+  "filterLabel": "Tahun",
+  "all": "Semua",
+  "results_one": "{{filter}}: {{count}} proyek",
+  "results_other": "{{filter}}: {{count}} proyek",
+  "description": "Deskripsi",
+  "techstacks": "Tech Stack",
+  "emptyTitle": "Belum ada proyek di tahun ini",
+  "emptyBody": "Pilih tahun lain atau tampilkan semua proyek."
+}

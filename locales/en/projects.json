@@ -1,0 +1,14 @@
+{
+  "heading": {
+    "title": "Featured",
+    "accent": "Projects"
+  },
+  "filterLabel": "Year",
+  "all": "All",
+  "results_one": "{{filter}}: {{count}} project",
+  "results_other": "{{filter}}: {{count}} projects",
+  "description": "Description",
+  "techstacks": "Tech Stack",
+  "emptyTitle": "No projects for this year",
+  "emptyBody": "Pick another year or show every project."
+}

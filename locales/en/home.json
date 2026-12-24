@@ -1,0 +1,57 @@
+{
+  "hero": {
+    "downloadCv": "Download CV",
+    "currentRole": "Current role"
+  },
+  "stats": {
+    "label": "Portfolio in numbers",
+    "company": "Company projects",
+    "personal": "Personal projects",
+    "skills": "Technologies used",
+    "since": "Working as a developer since"
+  },
+  "about": {
+    "heading": {
+      "title": "About",
+      "accent": "Me"
+    },
+    "career": {
+      "title": "Career",
+      "accent": "Roadmap"
+    },
+    "careerHint": "Open a row to read the job description.",
+    "present": "Present",
+    "details": {
+      "achievements": "Key achievements",
+      "responsibilities": "Responsibilities",
+      "projects": "Projects",
+      "techstacks": "Tech stack"
+    }
+  },
+  "services": {
+    "heading": {
+      "title": "What I",
+      "accent": "Do"
+    }
+  },
+  "skills": {
+    "heading": {
+      "title": "My",
+      "accent": "Skills"
+    },
+    "filterLabel": "Category",
+    "results_one": "{{filter}}: {{count}} skill",
+    "results_other": "{{filter}}: {{count}} skills",
+    "all": "All",
+    "language": "Language",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "other": "Other"
+  },
+  "faq": {
+    "heading": {
+      "title": "Frequently Asked",
+      "accent": "Questions"
+    }
+  }
+}

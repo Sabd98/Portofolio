@@ -1,0 +1,58 @@
+{
+  "heading": {
+    "title": "Hubungi",
+    "accent": "Saya"
+  },
+  "description": "Ada proyek atau lowongan yang ingin dibahas? Tulis pesan, lalu kirim lewat WhatsApp atau email.",
+  "whatsapp": "WhatsApp",
+  "instagram": "Instagram",
+  "facebook": "Facebook",
+  "github": "GitHub",
+  "address": "Alamat",
+  "form": {
+    "required": "Semua kolom wajib diisi.",
+    "name": "Nama",
+    "message": "Pesan",
+    "messageHelp": "Ceritakan kebutuhan, jadwal, atau posisi yang ditawarkan. Maksimal 1.000 karakter.",
+    "nearLimit": "Sisa 100 karakter atau kurang.",
+    "overLimit": "Pesan melewati batas 1.000 karakter.",
+    "submitWhatsapp": "Lanjut ke WhatsApp",
+    "submitEmail": "Lanjut ke Email"
+  },
+  "error": {
+    "name_required": "Isi nama supaya saya tahu siapa yang menghubungi.",
+    "message_required": "Tulis pesan dulu sebelum lanjut.",
+    "message_too_long": "Pesan kelebihan {{excess}} karakter. Pendekkan sampai 1.000."
+  },
+  "outgoing": {
+    "greeting": "Halo Sabda, saya {{name}}. Saya menghubungi lewat portofolio.",
+    "subject": "Pesan dari {{name}} lewat portofolio"
+  },
+  "nextStep": {
+    "opened": {
+      "title": "Lanjutkan di WhatsApp",
+      "body": "WhatsApp dibuka dengan pesan ini. Tekan Kirim di sana supaya pesannya sampai."
+    },
+    "blocked": {
+      "title": "WhatsApp belum terbuka",
+      "body": "Browser memblokir tab baru. Buka lewat tombol di bawah, atau salin pesannya."
+    },
+    "offline": {
+      "title": "Koneksi internet terputus",
+      "body": "WhatsApp belum dibuka. Coba lagi setelah terhubung, atau salin pesannya."
+    },
+    "email": {
+      "title": "Lanjutkan di aplikasi email",
+      "body": "Tekan Kirim di aplikasi email. Kalau tidak terbuka, salin pesan ini dan kirim ke {{email}}."
+    },
+    "preview": "Isi pesan",
+    "openWhatsapp": "Buka WhatsApp",
+    "openEmail": "Buka aplikasi email",
+    "copy": "Salin pesan",
+    "copied": "Pesan disalin.",
+    "copyDenied": "Browser menolak akses salin. Teks pesan sudah dipilih, salin secara manual.",
+    "useEmail": "Pakai email saja",
+    "useWhatsapp": "Pakai WhatsApp saja",
+    "edit": "Ubah pesan"
+  }
+}

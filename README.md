@@ -1,6 +1,6 @@
 # Sabda Avicenna — Portfolio
 
-A personal portfolio site showcasing professional experience, skills, and projects — both company work and personal side projects. Built as a modern single-page Next.js application with dark mode, smooth scroll-spy navigation, and section-level animations.
+A personal portfolio site showcasing professional experience, skills, and projects, both company work and personal side projects. Built with Next.js, with light and dark themes and two languages.
 
 > Author: Sabda Avicenna
 > Status: Production portfolio, actively maintained
@@ -11,74 +11,56 @@ A personal portfolio site showcasing professional experience, skills, and projec
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 14.2 (App Router) |
+| Framework | Next.js 16 (App Router), React 19 |
 | Language | TypeScript (strict mode) |
-| Styling | Tailwind CSS + SCSS (hybrid) |
-| UI Library | Material UI v6 (`@mui/material`, `@mui/lab` for Timeline) |
-| Animations | Framer Motion 12 |
-| Icons | Iconify (via `@iconify/react`) |
-| Font | Public Sans (Google Fonts) |
-| Package Manager | Bun (lockfile committed), npm/yarn/pnpm compatible |
-| Container | Docker (multi-stage: Bun builder → Node 20 Alpine runner) |
+| Styling | Tailwind CSS 4 with colour tokens |
+| UI components | shadcn/ui style components on Radix |
+| Animations | Framer Motion, GSAP ScrollTrigger, CSS |
+| Languages | i18next (English and Indonesian) |
+| Icons | react-icons |
+| Font | Instrument Sans (Google Fonts) |
+| Package manager | Bun (lockfile committed) |
+| Container | Docker (Bun for packages, Node 24 Alpine for build and runtime) |
 
 ---
 
 ## Features
 
-- **Single-page Home** with anchor-based navigation (`#home`, `#about`, `#skills`, `#contact`)
-- **Featured Projects** (`/project`) — curated company work with year-based filtering
-- **Personal Projects** (`/personal`) — 24 side projects, paginated 4 per page with tech-stack filtering
-- **Dark / Light mode** with `localStorage` persistence
-- **Scroll progress bar** on the home route
-- **Responsive nav** (desktop + mobile drawer) with active-section highlighting
+- **Home page** with hero, stats, about, career, services, skills, work, FAQ, and contact sections
+- **Featured Projects** (`/project`): company work with a year filter and a detail dialog
+- **Personal Projects** (`/personal`): side projects, 9 per page, with skill filters
+- **Contact form** that opens WhatsApp or an email app with the message filled in
+- **Light and dark themes** that follow the system on the first visit and are saved after that
+- **English and Indonesian**, with the choice saved
+- **Scroll animations** that respect the "reduce motion" system setting
+- **Loading skeletons and empty states** on the project pages
+- **Responsive navigation** with active-section highlighting
 - **Downloadable CV** from the hero section
-- **Flip-card skill tiles** + category filtering
-- **Career timeline** built with MUI Timeline
 
 ---
 
 ## Project Structure
 
+Code follows a feature-driven structure. Imports go one way: `app` → `features` → `common`, and ESLint enforces it.
+
 ```
 .
-├── app/                       # Next.js App Router pages
-│   ├── layout.tsx             # Root layout (ThemeProvider, Nav, Footer)
-│   ├── page.tsx               # Home (Hero + About + Skills + Contact)
-│   ├── project/page.tsx       # Featured projects
-│   └── personal/page.tsx      # Personal projects
-├── components/
-│   ├── Shared/                # Cross-cutting primitives
-│   │   ├── ThemeContext.tsx   # Light/dark theme provider
-│   │   ├── ScrollProgress.tsx # Top progress bar (home only)
-│   │   ├── FadeInSection*.tsx # Framer Motion fade-in wrappers
-│   │   ├── TechStackList.tsx  # Chip list for techstacks
-│   │   ├── TechstackFormatter.tsx  # Plain-text techstack
-│   │   ├── SectionHeading.tsx
-│   │   ├── TypewriterText.tsx
-│   │   ├── QuoteSection.tsx
-│   │   └── ScrollToTop.tsx
-│   └── Home/
-│       ├── Home.tsx           # Section orchestrator
-│       ├── Hero/              # Hero section (photo, title, CV download)
-│       ├── About/             # About + MUI Timeline for career
-│       ├── Skills/            # Skills grid + CategoryFilter + SkillCard
-│       ├── Contact/           # Contact details + social links
-│       ├── Footer/
-│       ├── Navbar/            # ResponsiveNav, Nav, MobileNav
-│       ├── Project/           # FeaturedProject + ProjectModal (used on /project)
-│       └── Personal/          # Project + ProjectCard + filterProjects
-├── data/
-│   └── data.ts                # Single source of truth for all content
-├── constant/
-│   └── navs.ts                # Nav link definitions
-├── styles/                    # Custom SCSS (per-section + nav)
-├── public/
-│   ├── images/                # Project photos, profile pic, skill icons
-│   └── myCV.pdf               # Resume download
-├── Dockerfile                 # Multi-stage Bun → Node Alpine build
-├── build.sh                   # One-liner: docker build + run
-├── next.config.mjs            # output: 'standalone' for Docker
-└── package.json
+├── locales/                   # UI labels: en/*.json and id/*.json
+├── public/                    # Images, icons, CV
+├── src/
+│   ├── app/                   # Routes, layout, navbar, footer, theme, global styles
+│   ├── features/              # One folder per section: hero, about, skills, projects, contact, ...
+│   └── common/                # Shared by several features
+│       ├── ui/                # shadcn components
+│       ├── components/        # Shared components
+│       ├── data/              # Profile, career, projects, skills
+│       ├── i18n/              # Language setup
+│       └── hooks/ lib/ types/
+├── components.json            # shadcn configuration
+├── eslint.config.mjs          # Lint and import rules
+├── Dockerfile
+├── build.sh                   # Build the image and run it
+└── next.config.mjs            # output: "standalone" for Docker
 ```
 
 ---
@@ -86,65 +68,77 @@ A personal portfolio site showcasing professional experience, skills, and projec
 ## Running Locally
 
 ### Prerequisites
-- Node.js 18+ (Node 20 recommended for the Docker image)
-- Bun (recommended) or npm/yarn/pnpm
-- Docker (optional, only for the containerized workflow)
+- Node.js 20.9 or newer (the Docker image uses Node 24)
+- Bun
+- Docker (optional, only for the container workflow)
 
-### Option 1: Local development (no Docker)
+### Option 1: Local development
 
 ```bash
-# 1. Install dependencies
+# Install dependencies
 bun install
-# or: npm install / yarn install / pnpm install
 
-# 2. Start dev server (hot reload)
-bun run dev          # → http://localhost:3000
+# Start the dev server
+bun run dev          # http://localhost:3000
 
-# 3. Production build & run
+# Build and run the production version
 bun run build
-bun run start        # → http://localhost:3000
+bun run start        # http://localhost:3000
 
-# 4. Lint
+# Check the code
 bun run lint
+bun run typecheck
 ```
 
-### Option 2: Local Docker
-
-The repository ships with a `Dockerfile` (multi-stage: Bun builder → Node 20 Alpine runner) and a `build.sh` helper.
+### Option 2: Docker
 
 ```bash
-# One-liner: build image + run container (port 3000) in local
+# Build the image and run it on port 3000
 ./build.sh local
 
-# build image + run container (port 3000) in vps/cloud domain
+# Build and run in the background with a restart policy, for a server
 ./build.sh vps
 
 # Or step by step
 docker build -t portofolio .
 docker run --rm -p 3000:3000 portofolio
-
-# View logs while running
-docker logs -f portofolio
-
-# Stop the container
-docker stop $(docker ps -q -f name=portofolio)
 ```
 
-> The `build.sh` script will fail fast with `Docker is not running.` if Docker Desktop / daemon isn't active.
+For the `vps` container:
+
+```bash
+docker logs -f portofolio
+docker stop portofolio
+```
 
 ---
 
 ## Editing Content
 
-Almost all site content lives in **`data/data.ts`** — name, bio, timeline, skills, featured projects, and personal projects. Update that file and changes flow through to every section. No code changes required for routine content edits.
+| What | Where |
+|---|---|
+| Name, hero roles, short description, CV link | `src/common/data/profile.ts` |
+| About text and titles | `src/features/about/data/about.ts` |
+| Career history (newest first) | `src/common/data/career.ts` |
+| Company projects | `src/common/data/featuredProjects.ts` |
+| Personal projects | `src/common/data/personalProjects.ts` |
+| Skills | `src/common/data/skills.ts`, icon in `src/features/skills/utils/skillIcons.ts` |
+| Services | `src/features/services/data/services.ts` |
+| FAQ | `src/features/faq/data/faq.ts` |
+| Phone, email, social links | `src/features/contact/data/channels.ts` |
+| Buttons, headings, and other labels | `locales/en/*.json` and `locales/id/*.json` |
+| CV file | `public/myCV.pdf` |
 
-Adding a new section to the home page? Update the section ID arrays in **both** `components/Home/Home.tsx` and `components/Home/Navbar/ResponsiveNav.tsx`.
+Good to know:
+- Labels and texts with `en` and `id` need both languages. TypeScript reports a missing one.
+- The numbers on the home page are counted from the data files.
+- Images are served as they are. Resize large ones and save them as WebP before adding them to `public/images/`.
 
 ---
 
 ## Deployment
 
-The Next.js standalone output is Docker-ready out of the box. For Vercel, push to a Git remote and import the repo — no configuration required.
+For Vercel, push to a Git remote and import the repository. No environment variables are needed.
 
 For a custom Docker host, build and push the image to your registry:
 

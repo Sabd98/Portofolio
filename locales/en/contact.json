@@ -1,0 +1,58 @@
+{
+  "heading": {
+    "title": "Get in",
+    "accent": "Touch"
+  },
+  "description": "Have a project or a role in mind? Write a message, then send it through WhatsApp or email.",
+  "whatsapp": "WhatsApp",
+  "instagram": "Instagram",
+  "facebook": "Facebook",
+  "github": "GitHub",
+  "address": "Address",
+  "form": {
+    "required": "All fields are required.",
+    "name": "Name",
+    "message": "Message",
+    "messageHelp": "Describe the work, the timeline, or the role. Up to 1,000 characters.",
+    "nearLimit": "100 characters or fewer left.",
+    "overLimit": "The message is over the 1,000 character limit.",
+    "submitWhatsapp": "Continue in WhatsApp",
+    "submitEmail": "Continue in email"
+  },
+  "error": {
+    "name_required": "Enter your name so I know who is writing.",
+    "message_required": "Write a message before you continue.",
+    "message_too_long": "The message is over the limit by {{excess}}. Shorten it to 1,000 characters."
+  },
+  "outgoing": {
+    "greeting": "Hi Sabda, I'm {{name}}. I'm reaching out through your portfolio.",
+    "subject": "Message from {{name}} via your portfolio"
+  },
+  "nextStep": {
+    "opened": {
+      "title": "Continue in WhatsApp",
+      "body": "WhatsApp opened with this message. Press Send there to deliver it."
+    },
+    "blocked": {
+      "title": "WhatsApp did not open",
+      "body": "Your browser blocked the new tab. Use the button below, or copy the message."
+    },
+    "offline": {
+      "title": "You are offline",
+      "body": "WhatsApp was not opened. Try again once you are connected, or copy the message."
+    },
+    "email": {
+      "title": "Continue in your email app",
+      "body": "Press Send in your email app. If it did not open, copy this message and send it to {{email}}."
+    },
+    "preview": "Your message",
+    "openWhatsapp": "Open WhatsApp",
+    "openEmail": "Open email app",
+    "copy": "Copy message",
+    "copied": "Message copied.",
+    "copyDenied": "Your browser blocked copying. The message is selected, so copy it manually.",
+    "useEmail": "Use email instead",
+    "useWhatsapp": "Use WhatsApp instead",
+    "edit": "Edit message"
+  }
+}

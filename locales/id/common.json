@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "skills": "Keahlian",
+    "contact": "Kontak",
+    "projects": "Proyek",
+    "personal": "Proyek Pribadi",
+    "linkedin": "LinkedIn",
+    "open": "Buka menu navigasi",
+    "close": "Tutup menu navigasi",
+    "main": "Utama",
+    "menu": "Menu navigasi",
+    "skip": "Lompat ke konten",
+    "toggleTheme": "Mode gelap",
+    "switchLocale": "switch to English",
+    "scrollTop": "Kembali ke atas"
+  },
+  "ui": {
+    "viewProjects": "Lihat Proyek",
+    "viewProject": "Buka Proyek",
+    "viewDetails": "Lihat Detail",
+    "viewSource": "Lihat Source",
+    "privateOnly": "Privat",
+    "noImage": "Gambar belum tersedia",
+    "close": "Tutup",
+    "more": "Lainnya",
+    "showLess": "Lebih Sedikit",
+    "showAll": "Tampilkan Semua",
+    "loading": "Memuat",
+    "newTab": "buka di tab baru"
+  },
+  "notFound": {
+    "heading": {
+      "title": "Halaman",
+      "accent": "Tidak Ditemukan"
+    },
+    "body": "Halaman ini tidak ada atau sudah dipindah.",
+    "backHome": "Kembali ke Beranda"
+  },
+  "footer": {
+    "rights": "Hak cipta dilindungi.",
+    "nav": "Footer"
+  }
+}

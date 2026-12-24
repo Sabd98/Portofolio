@@ -1,0 +1,57 @@
+{
+  "hero": {
+    "downloadCv": "Unduh CV",
+    "currentRole": "Posisi saat ini"
+  },
+  "stats": {
+    "label": "Portofolio dalam angka",
+    "company": "Proyek perusahaan",
+    "personal": "Proyek pribadi",
+    "skills": "Teknologi yang dipakai",
+    "since": "Bekerja sebagai developer sejak"
+  },
+  "about": {
+    "heading": {
+      "title": "Tentang",
+      "accent": "Saya"
+    },
+    "career": {
+      "title": "Perjalanan",
+      "accent": "Karier"
+    },
+    "careerHint": "Buka baris untuk membaca deskripsi pekerjaan.",
+    "present": "Sekarang",
+    "details": {
+      "achievements": "Pencapaian utama",
+      "responsibilities": "Tanggung jawab",
+      "projects": "Proyek",
+      "techstacks": "Teknologi"
+    }
+  },
+  "services": {
+    "heading": {
+      "title": "Yang Saya",
+      "accent": "Kerjakan"
+    }
+  },
+  "skills": {
+    "heading": {
+      "title": "Keahlian",
+      "accent": "Saya"
+    },
+    "filterLabel": "Kategori",
+    "results_one": "{{filter}}: {{count}} keahlian",
+    "results_other": "{{filter}}: {{count}} keahlian",
+    "all": "Semua",
+    "language": "Bahasa",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "other": "Lainnya"
+  },
+  "faq": {
+    "heading": {
+      "title": "Pertanyaan",
+      "accent": "Umum"
+    }
+  }
+}
