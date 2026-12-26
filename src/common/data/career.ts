@@ -11,8 +11,8 @@ export const timelineInfo: CareerItem[] = [
     startDate: "2026-07",
     endDate: null,
     summary: {
-      en: "Responsible for building, developing, maintaining, and enhancing enterprise insurance web applications, including ESPPA and Easy Claim. Focused on translating business requirements and user requests into reliable frontend solutions, delivering accurate features and improvements within agreed project timelines.",
-      id: "Bertanggung jawab membangun, mengembangkan, memelihara, dan menyempurnakan aplikasi web asuransi enterprise, termasuk ESPPA dan Easy Claim. Berfokus menerjemahkan kebutuhan bisnis dan permintaan pengguna menjadi solusi frontend yang andal, serta menghadirkan fitur dan peningkatan yang akurat sesuai jadwal proyek yang disepakati.",
+      en: "Responsible for building, developing, maintaining, and enhancing enterprise insurance web applications, including ESPPA and Easy Claim, a CMS (Claim Management System) for motor vehicle insurance (KBM). Focused on translating business requirements and user requests into reliable frontend solutions, delivering accurate features and improvements within agreed project timelines.",
+      id: "Bertanggung jawab membangun, mengembangkan, memelihara, dan menyempurnakan aplikasi web asuransi enterprise, termasuk ESPPA dan Easy Claim, yaitu CMS (Claim Management System) untuk produk asuransi Kendaraan Bermotor (KBM). Berfokus menerjemahkan kebutuhan bisnis dan permintaan pengguna menjadi solusi frontend yang andal, serta menghadirkan fitur dan peningkatan yang akurat sesuai jadwal proyek yang disepakati.",
     },
     achievements: {
       en: [
@@ -84,7 +84,7 @@ export const timelineInfo: CareerItem[] = [
     },
     responsibilities: {
       en: [
-        "Responsible for developing and building a fullstack web app boilerplate based on AI features for business research.",
+        "Responsible for developing and building a fullstack web app boilerplate based on AI features for marketing research.",
         "Created and adjusted global reusable components, states, fetching, and utils for clean and polished code.",
         "Developed and designed UI app displays and UX app logic, features, and performance.",
         "Developed a structured and reusable API structure, such as global routes, configs, API logic, database models, and server performance.",
@@ -92,7 +92,7 @@ export const timelineInfo: CareerItem[] = [
         "Debugged, fixed, tested, polished, pushed, and then deployed code to the web app.",
       ],
       id: [
-        "Bertanggung jawab membangun boilerplate aplikasi web fullstack berbasis fitur AI untuk riset bisnis.",
+        "Bertanggung jawab membangun boilerplate aplikasi web fullstack berbasis fitur AI untuk riset pemasaran.",
         "Membuat dan menyesuaikan komponen, state, fetching, dan utilitas global yang dapat dipakai ulang agar kode bersih dan rapi.",
         "Mengembangkan dan merancang tampilan UI serta logika UX, fitur, dan performa aplikasi.",
         "Mengembangkan struktur API yang terstruktur dan dapat dipakai ulang, seperti route global, konfigurasi, logika API, model database, dan performa server.",
@@ -101,8 +101,8 @@ export const timelineInfo: CareerItem[] = [
       ],
     },
     projects: {
-      en: ["Focused on FMRI-AI Research Suite web app development."],
-      id: ["Berfokus pada pengembangan aplikasi web FMRI-AI Research Suite selama bekerja di sini."],
+      en: ["Focused on developing the FMRI-AI Research Suite, a marketing research web app integrated with an AI system as the main tool for researching market data."],
+      id: ["Berfokus pada pengembangan FMRI-AI Research Suite selama bekerja di sini, yaitu aplikasi web riset pemasaran yang terintegrasi dengan sistem AI sebagai alat utama dalam melakukan riset data pasar."],
     },
   },
   {

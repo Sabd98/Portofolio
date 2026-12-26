@@ -34,8 +34,8 @@ export const services: Service[] = [
     icon: FiCpu,
     title: { en: "AI integration", id: "Integrasi AI" },
     description: {
-      en: "AI features placed inside business tools, such as the FMRI-AI Research Suite.",
-      id: "Fitur AI yang ditanam di dalam alat bisnis, seperti FMRI-AI Research Suite.",
+      en: "AI features placed inside business tools, such as the FMRI-AI Research Suite for marketing research.",
+      id: "Fitur AI yang ditanam di dalam alat bisnis, seperti FMRI-AI Research Suite untuk riset pemasaran.",
     },
   },
 ];

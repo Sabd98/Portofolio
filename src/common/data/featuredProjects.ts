@@ -27,8 +27,8 @@ export const mainProjectData: FeaturedProject[] = [
     techstacks:
       "Techstacks:JavaScript,TypeScript,React.js,Vite,Material UI,Redux Toolkit,React Hook Form,Zod,Axios,Docker,Git",
     description: {
-      en: "A web platform for managing motor vehicle insurance claims, from claim tracking to the claim workflow and its administration.",
-      id: "Platform berbasis web untuk pengelolaan proses klaim asuransi kendaraan bermotor, mulai dari pelacakan hingga tata kelola alur dan proses administrasi klaim.",
+      en: "A CMS (Claim Management System) for motor vehicle insurance (KBM), covering claim tracking, the claim workflow, and claim administration.",
+      id: "CMS (Claim Management System) untuk produk asuransi Kendaraan Bermotor (KBM), mulai dari pelacakan hingga tata kelola alur dan proses administrasi klaim.",
     },
   },
   {
@@ -42,8 +42,8 @@ export const mainProjectData: FeaturedProject[] = [
     techstacks:
       "Techstacks:TypeScript,React.js,Next.js,Ant Design,MobX,Zod,TanStack Query,Node.js,PostgreSQL,Sequelize,AI SDK,MinIO,AWS,Docker,Git",
     description: {
-      en: "Enterprise-level AI integration tools that improve efficiency and productivity for marketing research businesses.",
-      id: "Perangkat berbasis integrasi AI tingkat enterprise untuk bisnis riset pemasaran, guna meningkatkan efisiensi dan produktivitas.",
+      en: "A marketing research web app integrated with an AI system as the main tool for researching market data.",
+      id: "Aplikasi web riset pemasaran (marketing research) yang terintegrasi dengan sistem AI sebagai alat utama dalam melakukan riset data pasar.",
     },
   },
   {
