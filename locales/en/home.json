@@ -2,12 +2,13 @@
   "hero": {
     "downloadCv": "Download CV",
     "currentRole": "Current role",
-    "ghost": "Fullstack Developer"
+    "ghost": "Software Developer"
   },
   "stats": {
     "label": "Portfolio in numbers",
     "company": "Company projects",
     "personal": "Personal projects",
+    "experience": "Years of experience",
     "skills": "Technologies used",
     "since": "Working as a developer since"
   },

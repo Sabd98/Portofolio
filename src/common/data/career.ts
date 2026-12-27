@@ -74,11 +74,27 @@ export const timelineInfo: CareerItem[] = [
           title: "Framework Migration",
           body: "Migrated Remix.js to Next.js within one week.",
         },
+        {
+          title: "Data Structure Normalization",
+          body: "Split and normalized datasets of 2,000-3,000 rows into 200,000 rows, so the AI tools can process the data more efficiently.",
+        },
+        {
+          title: "Application Flow Optimization",
+          body: "Optimized the application's logic flow with a server-side caching system.",
+        },
       ],
       id: [
         {
           title: "Migrasi Framework",
           body: "Memigrasikan Remix.js ke Next.js dalam waktu satu minggu.",
+        },
+        {
+          title: "Normalisasi Struktur Data",
+          body: "Memecah dan menormalisasi data dari 2.000-3.000 baris menjadi 200.000 baris agar struktur data lebih efisien saat diolah dengan AI tools.",
+        },
+        {
+          title: "Optimasi Alur Aplikasi",
+          body: "Mengoptimalkan proses alur logika aplikasi dengan sistem caching di server.",
         },
       ],
     },

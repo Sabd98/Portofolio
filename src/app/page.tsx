@@ -1,4 +1,4 @@
-import { AboutSection } from "@/features/about";
+import { AboutSection, countExperienceYears } from "@/features/about";
 import { ContactSection } from "@/features/contact";
 import { FaqSection } from "@/features/faq";
 import { HeroSection } from "@/features/hero";
@@ -11,7 +11,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <AboutSection />
+      <AboutSection experienceYears={countExperienceYears(new Date())} />
       <ServicesSection />
       <SkillsSection />
       <WorkSection />

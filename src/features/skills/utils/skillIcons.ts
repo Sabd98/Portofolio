@@ -13,7 +13,9 @@ import {
   FaVuejs,
 } from "react-icons/fa";
 import { FaGolang } from "react-icons/fa6";
+import { RiOpenaiFill } from "react-icons/ri";
 import {
+  SiClaude,
   SiExpress,
   SiGin,
   SiJavascript,
@@ -35,7 +37,7 @@ const LETTER_FILL = "bg-size-[92%_92%] bg-center bg-no-repeat";
 
 /**
  * Font Awesome first. Simple Icons covers logos that Font Awesome does not have, and JavaScript,
- * whose square logo needs the full box for its letter fill.
+ * whose square logo needs the full box for its letter fill. Remix Icon has the OpenAI logo.
  * The hex values are logo colours, not theme colours, so they stay here instead of in `globals.css`.
  */
 export const skillIcons: Record<Skill["title"], SkillIcon> = {
@@ -67,4 +69,6 @@ export const skillIcons: Record<Skill["title"], SkillIcon> = {
   Linux: { icon: FaLinux, className: "text-foreground" },
   Gin: { icon: SiGin, className: "text-[#008ECF]" },
   "CI/CD": { icon: FaJenkins, className: "text-[#D24939]" },
+  ChatGPT: { icon: RiOpenaiFill, className: "text-foreground" },
+  Claude: { icon: SiClaude, className: "text-[#D97757]" },
 };

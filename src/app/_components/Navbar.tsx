@@ -1,6 +1,5 @@
 "use client";
 
-import { useInView } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
@@ -10,6 +9,7 @@ import { useLocale } from "@/common/i18n/useLocale";
 import { cn } from "@/common/lib/utils";
 import { Button, ButtonIcon } from "@/common/ui/button";
 import { useActiveSection } from "../_hooks/useActiveSection";
+import { useIsAtPageTop } from "../_hooks/useIsAtPageTop";
 import { DesktopNav } from "./DesktopNav";
 import { LocaleToggle } from "./LocaleToggle";
 import { MobileNav } from "./MobileNav";
@@ -26,7 +26,7 @@ export const Navbar = () => {
   const pathname = usePathname();
   const activeSectionId = useActiveSection(HOME_IDS, pathname === "/");
   const pageTopRef = useRef<HTMLDivElement>(null);
-  const isAtTop = useInView(pageTopRef, { initial: true });
+  const isAtTop = useIsAtPageTop(pageTopRef);
 
   return (
     <>

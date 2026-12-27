@@ -19,8 +19,8 @@ export const BaseInfo = {
     ],
   } satisfies Localized<string[]>,
   description: {
-    en: "I build fullstack web apps, from the database to the interface. Based in South Tangerang, Indonesia.",
-    id: "Saya membangun aplikasi web fullstack, dari database sampai antarmuka. Berdomisili di Tangerang Selatan.",
+    en: "I build web apps, from the database to the interface. Based in South Tangerang, Indonesia.",
+    id: "Saya membangun aplikasi web dari database sampai antarmuka. Berdomisili di Tangerang Selatan.",
   } satisfies Localized,
   profilePic: "/images/portrait-1200.webp",
   logo: "/images/logo-128.webp",

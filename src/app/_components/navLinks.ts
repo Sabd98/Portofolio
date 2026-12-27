@@ -25,7 +25,7 @@ export const navLinks: NavLink[] = [
   { key: "skills", href: "/#skills", sectionId: "skills" },
   { key: "contact", href: "/#contact", sectionId: "contact" },
   { key: "projects", href: "/project" },
-  { key: "personal", href: "/personal" },
+  // { key: "personal", href: "/personal" },
 ];
 
 /** Value for `aria-current`. Undefined when the link is not the active one. */

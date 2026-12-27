@@ -140,6 +140,18 @@ export const skillsData = [
     title: "CI/CD",
     category: "other",
   },
+  {
+    id: 23,
+    source: "https://chatgpt.com/",
+    title: "ChatGPT",
+    category: "other",
+  },
+  {
+    id: 24,
+    source: "https://claude.ai/",
+    title: "Claude",
+    category: "other",
+  },
 ] as const satisfies readonly SkillEntry[];
 
 export type Skill = (typeof skillsData)[number];

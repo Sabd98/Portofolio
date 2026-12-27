@@ -1,19 +1,20 @@
 "use client";
 
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { FiArrowUp } from "react-icons/fi";
 import { useLocale } from "@/common/i18n/useLocale";
 import { DURATION, EASE_STANDARD } from "@/common/lib/motion";
 import { Button } from "@/common/ui/button";
+import { useIsAtPageTop } from "../_hooks/useIsAtPageTop";
 import { useSectionInView } from "../_hooks/useSectionInView";
 
 export const ScrollToTop = () => {
   const { t } = useLocale();
   const pathname = usePathname();
   const firstScreenRef = useRef<HTMLDivElement>(null);
-  const isFirstScreen = useInView(firstScreenRef, { initial: true });
+  const isFirstScreen = useIsAtPageTop(firstScreenRef);
   // Hidden there so the button never covers the contact form.
   const isContactInView = useSectionInView("contact", pathname === "/");
 

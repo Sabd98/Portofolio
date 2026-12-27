@@ -2,12 +2,13 @@
   "hero": {
     "downloadCv": "Unduh CV",
     "currentRole": "Posisi saat ini",
-    "ghost": "Fullstack Developer"
+    "ghost": "Software Developer"
   },
   "stats": {
     "label": "Portofolio dalam angka",
     "company": "Proyek perusahaan",
     "personal": "Proyek pribadi",
+    "experience": "Tahun pengalaman",
     "skills": "Teknologi yang dipakai",
     "since": "Bekerja sebagai developer sejak"
   },

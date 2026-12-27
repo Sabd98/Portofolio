@@ -8,7 +8,8 @@ import { aboutInfo } from "../data/about";
 import { CareerRoadmap } from "./CareerRoadmap";
 import { Stats } from "./Stats";
 
-export const AboutSection = () => {
+/** `experienceYears` comes from the server, so it matches the page that was built. */
+export const AboutSection = ({ experienceYears }: { experienceYears: number }) => {
   const { t, pick } = useLocale();
 
   return (
@@ -28,7 +29,7 @@ export const AboutSection = () => {
           </div>
           <p className="text-lead text-pretty">{pick(aboutInfo.description)}</p>
         </div>
-        <Stats />
+        <Stats experienceYears={experienceYears} />
       </Container>
       <CareerRoadmap />
     </section>
