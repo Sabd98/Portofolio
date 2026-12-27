@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "title": "Proyek",
+    "accent": "Pribadi"
+  },
+  "ghost": "Proyek Pribadi",
+  "filterLabel": "Saring berdasarkan teknologi",
+  "showing": "Menampilkan {{start}}-{{end}} dari {{total}}",
+  "emptyTitle": "Tidak ada proyek yang cocok dengan keahlian terpilih.",
+  "emptyBody": "Hapus salah satu filter atau tampilkan semua proyek.",
+  "pagination": "Navigasi halaman",
+  "all": "Semua",
+  "previousPage": "Halaman sebelumnya",
+  "nextPage": "Halaman berikutnya",
+  "results_one": "{{filter}}: {{count}} proyek",
+  "results_other": "{{filter}}: {{count}} proyek"
+}

@@ -1,0 +1,31 @@
+{
+  "heading": {
+    "title": "Get in",
+    "accent": "Touch"
+  },
+  "description": "Have a project or a role in mind? Write a message, then send it through WhatsApp or email.",
+  "whatsapp": "WhatsApp",
+  "email": "Email",
+  "address": "Address",
+  "form": {
+    "required": "All fields are required.",
+    "name": "Name",
+    "message": "Message",
+    "messageHelp": "Describe the work, the timeline, or the role. Up to 1,000 characters.",
+    "nearLimit": "100 characters or fewer left.",
+    "overLimit": "The message is over the 1,000 character limit.",
+    "submitWhatsapp": "Continue in WhatsApp",
+    "submitEmail": "Continue in email"
+  },
+  "error": {
+    "name_required": "Enter your name so I know who is writing.",
+    "message_required": "Write a message before you continue.",
+    "message_too_long": "The message is over the limit by {{excess}}. Shorten it to 1,000 characters.",
+    "blocked": "Your browser blocked the new tab. Allow pop-ups for this site, then try again.",
+    "offline": "You are offline. Try again once you are connected."
+  },
+  "outgoing": {
+    "greeting": "Hi Sabda, I'm {{name}}. I'm reaching out through your portfolio.",
+    "subject": "Message from {{name}} via your portfolio"
+  }
+}

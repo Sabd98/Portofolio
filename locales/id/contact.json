@@ -1,0 +1,31 @@
+{
+  "heading": {
+    "title": "Hubungi",
+    "accent": "Saya"
+  },
+  "description": "Ada proyek atau lowongan yang ingin dibahas? Tulis pesan, lalu kirim lewat WhatsApp atau email.",
+  "whatsapp": "WhatsApp",
+  "email": "Email",
+  "address": "Alamat",
+  "form": {
+    "required": "Semua kolom wajib diisi.",
+    "name": "Nama",
+    "message": "Pesan",
+    "messageHelp": "Ceritakan kebutuhan, jadwal, atau posisi yang ditawarkan. Maksimal 1.000 karakter.",
+    "nearLimit": "Sisa 100 karakter atau kurang.",
+    "overLimit": "Pesan melewati batas 1.000 karakter.",
+    "submitWhatsapp": "Lanjut ke WhatsApp",
+    "submitEmail": "Lanjut ke Email"
+  },
+  "error": {
+    "name_required": "Isi nama supaya saya tahu siapa yang menghubungi.",
+    "message_required": "Tulis pesan dulu sebelum lanjut.",
+    "message_too_long": "Pesan kelebihan {{excess}} karakter. Pendekkan sampai 1.000.",
+    "blocked": "Browser memblokir tab baru. Izinkan pop-up untuk situs ini, lalu coba lagi.",
+    "offline": "Koneksi internet terputus. Coba lagi setelah terhubung."
+  },
+  "outgoing": {
+    "greeting": "Halo Sabda, saya {{name}}. Saya menghubungi lewat portofolio.",
+    "subject": "Pesan dari {{name}} lewat portofolio"
+  }
+}

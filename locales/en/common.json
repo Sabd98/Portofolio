@@ -1,0 +1,40 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "contact": "Contact",
+    "projects": "Projects",
+    "personal": "Personal Projects",
+    "main": "Main",
+    "menu": "Navigation menu",
+    "skip": "Skip to content",
+    "toggleTheme": "Dark mode",
+    "switchLocale": "ganti ke Bahasa Indonesia",
+    "scrollTop": "Scroll to top"
+  },
+  "ui": {
+    "viewProjects": "View Projects",
+    "viewProject": "View Project",
+    "viewDetails": "View Details",
+    "viewSource": "View Source",
+    "privateOnly": "Private Only",
+    "noImage": "No Image Available",
+    "close": "Close",
+    "showAll": "Show All",
+    "loading": "Loading",
+    "newTab": "opens in a new tab"
+  },
+  "notFound": {
+    "heading": {
+      "title": "Page",
+      "accent": "Not Found"
+    },
+    "body": "This page does not exist or has moved.",
+    "backHome": "Back to Home"
+  },
+  "footer": {
+    "rights": "All Rights Reserved.",
+    "navigation": "Navigation"
+  }
+}
