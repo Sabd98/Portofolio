@@ -17,7 +17,7 @@ const SPEED = 80;
 const EASING_MS = 300;
 
 /** Buttons and links of the cards, without the invisible shortcut that covers each image. */
-const CONTROLS = ":is(a, button:not([tabindex='-1']))";
+const CONTROLS = ":is(a, button):not([data-shortcut])";
 
 /** True while the visitor points at a button or link, or has a dialog open. */
 const isInUse = (track: HTMLElement) =>

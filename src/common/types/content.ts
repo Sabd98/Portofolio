@@ -6,6 +6,8 @@ export type Localized<T = string> = Record<Locale, T>;
 export type CareerItem = {
   company: string;
   position: string;
+  /** Short badge on the career timeline. */
+  industry: Localized;
   /** `"YYYY-MM"` */
   startDate: string;
   /** `"YYYY-MM"`, or `null` while the job is ongoing. */

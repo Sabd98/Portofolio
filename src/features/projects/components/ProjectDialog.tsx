@@ -19,10 +19,12 @@ type Props = {
   project: FeaturedProject;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Set on the button, to take a repeated card out of the tab order. */
+  tabIndex?: number;
 };
 
 /** "View Details" button together with its dialog. Focus returns to the button on close. */
-export const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
+export const ProjectDialog = ({ project, open, onOpenChange, tabIndex }: Props) => {
   const { t, pick } = useLocale();
   const { title, company, year, description, techstacks } = project;
   const hasTechstacks = parseTechstacks(techstacks).length > 0;
@@ -37,7 +39,7 @@ export const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger ref={triggerRef} asChild>
-        <Button variant="brand" size="pill">
+        <Button variant="brand" size="pill" tabIndex={tabIndex}>
           {t("common:ui.viewDetails")}
           <span className="sr-only">: {title}</span>
         </Button>

@@ -17,7 +17,7 @@ export const ServicesSection = () => {
           title={t("home:services.heading.title")}
           accent={t("home:services.heading.accent")}
         />
-        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3.5 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:gap-3.5 xl:grid-cols-4">
           {services.map((service, index) => (
             <Reveal key={service.id} delay={index * 0.06}>
               <ServiceCard service={service} />

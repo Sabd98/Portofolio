@@ -20,12 +20,16 @@ export const Stats = ({ experienceYears }: { experienceYears: number }) => {
   ];
 
   return (
-    <section aria-label={t("home:stats.label")}>
-      <dl className="mt-12 grid grid-cols-2 gap-x-4 gap-y-7.5 border-t border-rule pt-9 large-text:grid-cols-1 lg:mt-19 lg:grid-cols-4 lg:gap-x-6">
+    <section aria-label={t("home:stats.label")} className="flex items-center">
+      {/* A vertical timeline: the line runs behind the dot of every number. */}
+      <dl className="grid w-full grid-cols-1">
         {stats.map(({ label, value }) => (
-          <div key={label} className="flex flex-col-reverse justify-end gap-3">
+          <div
+            key={label}
+            className="relative flex flex-col-reverse gap-1 border-b border-rule py-4 pl-8 before:absolute before:inset-y-0 before:left-1 before:w-px before:bg-rule after:absolute after:top-9 after:left-0 after:size-2.25 after:rounded-full after:bg-brand-ink first:before:top-9 last:border-b-0 last:before:bottom-auto last:before:h-9"
+          >
             <dt className="text-compact text-muted-foreground">{label}</dt>
-            <dd className="text-figure">{value}</dd>
+            <dd className="text-h2">{value}</dd>
           </div>
         ))}
       </dl>

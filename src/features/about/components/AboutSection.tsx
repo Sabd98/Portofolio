@@ -1,9 +1,11 @@
 "use client";
 
+import { FiArrowRight } from "react-icons/fi";
 import { Container } from "@/common/components/Container";
 import { SectionHeading } from "@/common/components/SectionHeading";
 import { TypewriterText } from "@/common/components/TypewriterText";
 import { useLocale } from "@/common/i18n/useLocale";
+import { Button } from "@/common/ui/button";
 import { aboutInfo } from "../data/about";
 import { CareerRoadmap } from "./CareerRoadmap";
 import { Stats } from "./Stats";
@@ -15,21 +17,25 @@ export const AboutSection = ({ experienceYears }: { experienceYears: number }) =
   return (
     <section id="about">
       <Container className="py-9.5 lg:py-26">
-        <div className="grid grid-cols-1 gap-6.5 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <div>
-            <div className="lg:sticky lg:top-28">
-              <SectionHeading
-                title={t("home:about.heading.title")}
-                accent={t("home:about.heading.accent")}
-              />
-              <p className="mt-3.5 text-[1.1875rem] text-muted-foreground">
-                <TypewriterText texts={aboutInfo.titles} />
-              </p>
-            </div>
+        <div className="grid grid-cols-1 gap-7.5 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10">
+          <div className="flex flex-col justify-center rounded-panel bg-band p-6 lg:p-10">
+            <SectionHeading
+              title={t("home:about.heading.title")}
+              accent={t("home:about.heading.accent")}
+            />
+            <p className="mt-2 text-title font-normal text-muted-foreground">
+              <TypewriterText texts={aboutInfo.titles} />
+            </p>
+            <p className="mt-5 text-pretty">{pick(aboutInfo.description)}</p>
+            <Button asChild variant="link" className="mt-3">
+              <a href="#career">
+                {t("home:about.learnMore")}
+                <FiArrowRight aria-hidden className="size-4" />
+              </a>
+            </Button>
           </div>
-          <p className="text-lead text-pretty">{pick(aboutInfo.description)}</p>
+          <Stats experienceYears={experienceYears} />
         </div>
-        <Stats experienceYears={experienceYears} />
       </Container>
       <CareerRoadmap />
     </section>

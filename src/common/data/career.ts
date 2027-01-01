@@ -8,6 +8,7 @@ export const timelineInfo: CareerItem[] = [
   {
     company: "PT Asuransi Jasa Indonesia",
     position: "Frontend Developer",
+    industry: { en: "Insurance", id: "Asuransi" },
     startDate: "2026-07",
     endDate: null,
     summary: {
@@ -66,6 +67,7 @@ export const timelineInfo: CareerItem[] = [
   {
     company: "FMRI Research and Analytics",
     position: "Fullstack Developer",
+    industry: { en: "AI & Research", id: "AI & Riset" },
     startDate: "2025-08",
     endDate: "2026-06",
     achievements: {
@@ -124,6 +126,7 @@ export const timelineInfo: CareerItem[] = [
   {
     company: "PT Poly Jaya Medical",
     position: "Fullstack Developer",
+    industry: { en: "Healthcare", id: "Kesehatan" },
     startDate: "2023-06",
     endDate: "2025-06",
     responsibilities: {
@@ -160,6 +163,7 @@ export const timelineInfo: CareerItem[] = [
   {
     company: "IndoCyber Global Technology",
     position: "Backend Developer Bootcamp Contestant",
+    industry: { en: "Bootcamp", id: "Bootcamp" },
     startDate: "2023-02",
     endDate: "2023-03",
     responsibilities: {

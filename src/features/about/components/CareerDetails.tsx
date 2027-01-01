@@ -31,7 +31,7 @@ const DetailList = ({ items }: { items: React.ReactNode[] }) =>
     </ul>
   );
 
-/** Two columns on desktop. The longest list gets its own column. */
+/** Two columns on wide screens. The longest list gets its own column. */
 export const CareerDetails = ({ item }: { item: CareerItem }) => {
   const { t, pick } = useLocale();
   const { summary, achievements, responsibilities, projects, techstacks } = item;
@@ -53,7 +53,7 @@ export const CareerDetails = ({ item }: { item: CareerItem }) => {
   );
 
   return (
-    <div className="grid gap-x-12 gap-y-5 text-compact wrap-break-word lg:grid-cols-2">
+    <div className="grid gap-x-12 gap-y-5 text-compact wrap-break-word xl:grid-cols-2">
       {hasFirstColumn && (
         <div className="space-y-5">
           {summary && <p>{pick(summary)}</p>}
@@ -67,9 +67,9 @@ export const CareerDetails = ({ item }: { item: CareerItem }) => {
       )}
       {summary ? achievementGroup : responsibilityGroup}
       {techstacks && (
-        <div className="lg:col-span-2">
+        <div className="xl:col-span-2">
           <DetailGroup title={t("home:about.details.techstacks")}>
-            <TechStackList techstacks={techstacks} chipClassName="bg-background" />
+            <TechStackList techstacks={techstacks} />
           </DetailGroup>
         </div>
       )}

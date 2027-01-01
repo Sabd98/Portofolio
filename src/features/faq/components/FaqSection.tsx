@@ -28,7 +28,11 @@ export const FaqSection = () => {
         </div>
         <Accordion initialRow={faqItems[0].id}>
           {faqItems.map((item) => (
-            <AccordionItem key={item.id} value={item.id}>
+            <AccordionItem
+              key={item.id}
+              value={item.id}
+              className="mb-2.5 rounded-card border-t-0 bg-band px-4.5 last:mb-0 lg:px-6"
+            >
               <AccordionTrigger className="py-4 text-title large-text:text-base lg:py-5.25">
                 {pick(item.question)}
               </AccordionTrigger>
