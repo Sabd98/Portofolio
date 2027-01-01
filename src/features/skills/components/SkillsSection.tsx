@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { Container } from "@/common/components/Container";
 import { FilterPills } from "@/common/components/FilterPills";
+import { Reveal } from "@/common/components/Reveal";
 import { SectionHeader } from "@/common/components/SectionHeader";
 import { skillsData } from "@/common/data/skills";
 import { useLocale } from "@/common/i18n/useLocale";
@@ -38,17 +39,19 @@ export const SkillsSection = () => {
             count: skills.length,
           })}
         </p>
-        <ul className="grid grid-cols-2 gap-1.5 large-text:grid-cols-1 md:grid-cols-4 md:gap-2.5 xl:grid-cols-6">
-          {skills.map((skill) => (
-            <motion.li
-              key={skill.id}
-              layout="position"
-              transition={{ duration: DURATION.base, ease: EASE_STANDARD }}
-            >
-              <SkillCard skill={skill} />
-            </motion.li>
-          ))}
-        </ul>
+        <Reveal>
+          <ul className="grid grid-cols-2 gap-1.5 large-text:grid-cols-1 md:grid-cols-4 md:gap-2.5 xl:grid-cols-6">
+            {skills.map((skill) => (
+              <motion.li
+                key={skill.id}
+                layout="position"
+                transition={{ duration: DURATION.base, ease: EASE_STANDARD }}
+              >
+                <SkillCard skill={skill} />
+              </motion.li>
+            ))}
+          </ul>
+        </Reveal>
       </Container>
     </section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, useRef } from "react";
+import { Reveal } from "@/common/components/Reveal";
 import { gsap, useGSAP } from "@/common/lib/gsap";
 import { quoteInfo } from "../data/quote";
 import { useRefreshOnPageResize } from "../hooks/useRefreshOnPageResize";
@@ -52,7 +53,9 @@ export const QuoteSection = () => {
           ))}
         </span>
       </blockquote>
-      <figcaption className="mt-4 text-muted-foreground">{quoteInfo.author}</figcaption>
+      <figcaption className="mt-4 text-muted-foreground">
+        <Reveal>{quoteInfo.author}</Reveal>
+      </figcaption>
     </figure>
   );
 };

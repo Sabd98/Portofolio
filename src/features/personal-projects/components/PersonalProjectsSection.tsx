@@ -7,6 +7,7 @@ import { Container } from "@/common/components/Container";
 import { EmptyState } from "@/common/components/EmptyState";
 import { FilterPills } from "@/common/components/FilterPills";
 import { PageHeader } from "@/common/components/PageHeader";
+import { Reveal } from "@/common/components/Reveal";
 import { useLocale } from "@/common/i18n/useLocale";
 import { rowLoading } from "@/common/lib/imageLoading";
 import { DURATION } from "@/common/lib/motion";
@@ -85,33 +86,35 @@ export const PersonalProjectsSection = () => {
             filter: selectedSkills.join(", ") || t("personal:all"),
           })}
         </p>
-        <div ref={resultsRef}>
-          {total > 0 ? (
-            <>
-              <p ref={rangeRef} tabIndex={-1} className="mb-4.5 w-fit scroll-mt-4 text-compact text-muted-foreground">
-                {t("personal:showing", { start, end, total })}
-              </p>
-              <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {visibleProjects.map((project, index) => (
-                  <li key={project.id}>
-                    <PersonalProjectCard
-                      project={project}
-                      selectedSkills={selectedSkills}
-                      loading={rowLoading(index, 3)}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <EmptyState
-              title={t("personal:emptyTitle")}
-              body={t("personal:emptyBody")}
-              actionLabel={t("common:ui.showAll")}
-              onAction={handleClearSkills}
-            />
-          )}
-        </div>
+        <Reveal>
+          <div ref={resultsRef}>
+            {total > 0 ? (
+              <>
+                <p ref={rangeRef} tabIndex={-1} className="mb-4.5 w-fit scroll-mt-4 text-compact text-muted-foreground">
+                  {t("personal:showing", { start, end, total })}
+                </p>
+                <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  {visibleProjects.map((project, index) => (
+                    <li key={project.id}>
+                      <PersonalProjectCard
+                        project={project}
+                        selectedSkills={selectedSkills}
+                        loading={rowLoading(index, 3)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <EmptyState
+                title={t("personal:emptyTitle")}
+                body={t("personal:emptyBody")}
+                actionLabel={t("common:ui.showAll")}
+                onAction={handleClearSkills}
+              />
+            )}
+          </div>
+        </Reveal>
         {totalPages > 1 && (
           <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
         )}

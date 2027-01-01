@@ -6,6 +6,7 @@ import { Container } from "@/common/components/Container";
 import { EmptyState } from "@/common/components/EmptyState";
 import { FilterPills } from "@/common/components/FilterPills";
 import { PageHeader } from "@/common/components/PageHeader";
+import { Reveal } from "@/common/components/Reveal";
 import { useLocale } from "@/common/i18n/useLocale";
 import { rowLoading } from "@/common/lib/imageLoading";
 import { DURATION } from "@/common/lib/motion";
@@ -63,24 +64,26 @@ export const FeaturedProjectsSection = () => {
             filter: year === "all" ? t("projects:all") : year,
           })}
         </p>
-        <div ref={resultsRef}>
-          {projects.length > 0 ? (
-            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {projects.map((project, index) => (
-                <li key={project.id}>
-                  <FeaturedProjectCard project={project} loading={rowLoading(index, 2)} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <EmptyState
-              title={t("projects:emptyTitle")}
-              body={t("projects:emptyBody")}
-              actionLabel={t("common:ui.showAll")}
-              onAction={showAll}
-            />
-          )}
-        </div>
+        <Reveal>
+          <div ref={resultsRef}>
+            {projects.length > 0 ? (
+              <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {projects.map((project, index) => (
+                  <li key={project.id}>
+                    <FeaturedProjectCard project={project} loading={rowLoading(index, 2)} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <EmptyState
+                title={t("projects:emptyTitle")}
+                body={t("projects:emptyBody")}
+                actionLabel={t("common:ui.showAll")}
+                onAction={showAll}
+              />
+            )}
+          </div>
+        </Reveal>
       </Container>
     </>
   );

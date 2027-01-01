@@ -1,3 +1,4 @@
+import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 type Props = Pick<React.ComponentProps<typeof SectionHeading>, "title" | "accent"> & {
@@ -8,8 +9,8 @@ type Props = Pick<React.ComponentProps<typeof SectionHeading>, "title" | "accent
 
 /** Heading row above the content of a section. */
 export const SectionHeader = ({ title, accent, as, children }: Props) => (
-  <div className="mb-7 flex flex-col items-start gap-4 lg:mb-11 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+  <Reveal className="mb-7 flex flex-col items-start gap-4 lg:mb-11 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
     <SectionHeading title={title} accent={accent} as={as} />
     {children}
-  </div>
+  </Reveal>
 );
