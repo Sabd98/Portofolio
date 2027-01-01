@@ -52,6 +52,10 @@
     "other": "Other"
   },
   "faq": {
+    "badge": "FAQ",
+    "description": "Quick answers to common questions about my work, skills, and projects.",
+    "more": "Still have questions?",
+    "reachOut": "Feel free to reach out",
     "heading": {
       "title": "Frequently Asked",
       "accent": "Questions"

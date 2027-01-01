@@ -52,6 +52,10 @@
     "other": "Lainnya"
   },
   "faq": {
+    "badge": "FAQ",
+    "description": "Jawaban singkat untuk pertanyaan umum seputar pekerjaan, keahlian, dan proyek saya.",
+    "more": "Masih ada pertanyaan?",
+    "reachOut": "Hubungi saya",
     "heading": {
       "title": "Pertanyaan",
       "accent": "Umum"

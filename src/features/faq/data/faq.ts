@@ -1,9 +1,11 @@
+import { FiBriefcase, FiCode, FiGithub, FiMapPin, FiZap } from "react-icons/fi";
 import type { FaqItem } from "../types";
 
 /** An empty array hides the whole section. */
 export const faqItems: FaqItem[] = [
   {
     id: "stack",
+    icon: FiCode,
     question: {
       en: "Which tech stack do you use most?",
       id: "Tech stack apa yang paling sering dipakai?",
@@ -15,6 +17,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     id: "scope",
+    icon: FiBriefcase,
     question: {
       en: "Can you handle only the frontend or only the backend?",
       id: "Bisa mengerjakan frontend saja atau backend saja?",
@@ -26,6 +29,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     id: "source",
+    icon: FiGithub,
     question: {
       en: "Can I read the source code of your projects?",
       id: "Apakah source code proyek bisa dilihat?",
@@ -37,6 +41,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     id: "location",
+    icon: FiMapPin,
     question: { en: "Where are you based?", id: "Domisili di mana?" },
     answer: {
       en: "South Tangerang, Banten, Indonesia.",
@@ -45,6 +50,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     id: "contact",
+    icon: FiZap,
     question: {
       en: "What is the best way to reach you?",
       id: "Cara paling mudah untuk menghubungi?",
